@@ -261,58 +261,78 @@ def list_products(
     gift_only: Optional[bool] = None,
     q: Optional[str] = None,
     sort: str = Query(default="featured"),
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=24, ge=1, le=200),
 ):
     conn = get_connection()
     try:
         rate_cfg = get_latest_gold_rate(conn)
-        sql = """
-            SELECT p.*, c.name AS collection_name, c.slug AS collection_slug
+        where_sql = """
             FROM products p JOIN collections c ON c.id = p.collection_id
             WHERE p.is_active = 1
         """
         params = []
         if collection and collection != "all":
-            sql += " AND c.slug = ?"
+            where_sql += " AND c.slug = ?"
             params.append(collection)
         if karat:
-            sql += " AND p.karat = ?"
+            where_sql += " AND p.karat = ?"
             params.append(karat)
         if gold_type and gold_type != "all":
-            sql += " AND p.gold_type = ?"
+            where_sql += " AND p.gold_type = ?"
             params.append(gold_type)
         if gemstone and gemstone != "all":
-            sql += " AND LOWER(p.gemstone) = ?"
+            where_sql += " AND LOWER(p.gemstone) = ?"
             params.append(gemstone.lower())
         if min_weight is not None:
-            sql += " AND p.weight_grams >= ?"
+            where_sql += " AND p.weight_grams >= ?"
             params.append(min_weight)
         if max_weight is not None:
-            sql += " AND p.weight_grams <= ?"
+            where_sql += " AND p.weight_grams <= ?"
             params.append(max_weight)
         if gift_only:
-            sql += " AND p.is_gift = 1"
+            where_sql += " AND p.is_gift = 1"
         if q:
             like = f"%{q.strip()}%"
-            sql += " AND (p.name LIKE ? OR p.description LIKE ? OR p.gemstone LIKE ? OR p.certificate_code LIKE ?)"
-            params.extend([like, like, like, like])
+            where_sql += " AND (p.name LIKE ? OR p.name_fa LIKE ? OR p.description LIKE ? OR p.description_fa LIKE ? OR p.gemstone LIKE ? OR p.certificate_code LIKE ? OR p.sku LIKE ?)"
+            params.extend([like, like, like, like, like, like, like])
 
-        rows = conn.execute(sql, params).fetchall()
-        enriched = [enrich_product(r, rate_cfg) for r in rows]
-        if min_price is not None:
-            enriched = [p for p in enriched if p["final_price"] >= min_price]
-        if max_price is not None:
-            enriched = [p for p in enriched if p["final_price"] <= max_price]
-
-        if sort == "price_asc":
-            enriched.sort(key=lambda x: x["final_price"])
-        elif sort == "price_desc":
-            enriched.sort(key=lambda x: x["final_price"], reverse=True)
-        elif sort == "weight_desc":
-            enriched.sort(key=lambda x: x["weight_grams"], reverse=True)
+        offset = (page - 1) * limit
+        if min_price is None and max_price is None and sort in ("featured", "weight_desc"):
+            total = conn.execute("SELECT COUNT(*) " + where_sql, params).fetchone()[0]
+            order_sql = "p.weight_grams DESC, p.id ASC" if sort == "weight_desc" else "p.id <= 12 DESC, p.is_featured DESC, p.id ASC"
+            rows = conn.execute(
+                f"SELECT p.*, c.name AS collection_name, c.slug AS collection_slug {where_sql} ORDER BY {order_sql} LIMIT ? OFFSET ?",
+                params + [limit, offset],
+            ).fetchall()
+            page_items = [enrich_product(r, rate_cfg) for r in rows]
         else:
-            enriched.sort(key=lambda x: (-x["is_featured"], x["id"]))
+            rows = conn.execute(f"SELECT p.*, c.name AS collection_name, c.slug AS collection_slug {where_sql}", params).fetchall()
+            enriched = [enrich_product(r, rate_cfg) for r in rows]
+            if min_price is not None:
+                enriched = [p for p in enriched if p["final_price"] >= min_price]
+            if max_price is not None:
+                enriched = [p for p in enriched if p["final_price"] <= max_price]
+            if sort == "price_asc":
+                enriched.sort(key=lambda x: x["final_price"])
+            elif sort == "price_desc":
+                enriched.sort(key=lambda x: x["final_price"], reverse=True)
+            elif sort == "weight_desc":
+                enriched.sort(key=lambda x: x["weight_grams"], reverse=True)
+            else:
+                enriched.sort(key=lambda x: (0 if x["id"] <= 12 else 1, -x["is_featured"], x["id"]))
+            total = len(enriched)
+            page_items = enriched[offset:offset + limit]
 
-        return {"products": enriched, "rate_snapshot": rate_cfg}
+        total_pages = max(1, (total + limit - 1) // limit)
+        return {
+            "products": page_items,
+            "total": total,
+            "page": page,
+            "limit": limit,
+            "total_pages": total_pages,
+            "rate_snapshot": rate_cfg,
+        }
     finally:
         conn.close()
 
@@ -567,9 +587,11 @@ def sitemap():
 def serve_i18n_css():
     return FileResponse(str(BASE_DIR / "frontend" / "i18n_boost.css"), media_type="text/css")
 
+
 @app.get("/i18n_boost.js")
 def serve_i18n_js():
     return FileResponse(str(BASE_DIR / "frontend" / "i18n_boost.js"), media_type="application/javascript")
+
 
 @app.get("/health")
 def health():
@@ -579,3 +601,18 @@ def health():
 @app.get("/", response_class=HTMLResponse)
 def serve_home():
     return FileResponse(str(BASE_DIR / "frontend" / "index.html"))
+
+def _s7_jewelry_price_lookup(conn, product_id, variant_id):
+    rate_cfg = get_latest_gold_rate(conn)
+    row = conn.execute("SELECT p.*, c.name AS collection_name, c.slug AS collection_slug FROM products p JOIN collections c ON c.id=p.collection_id WHERE p.id=? AND p.is_active=1", (product_id,)).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=f"Product {product_id} not found.")
+    enr = enrich_product(row, rate_cfg)
+    return enr["name"], float(enr["final_price"]), int(row["stock"])
+
+import sys as _s7_sys
+for _s7_shared_cand in (Path(__file__).resolve().parents[1] / "shared", Path(__file__).resolve().parents[2] / "shared"):
+    if _s7_shared_cand.exists() and str(_s7_shared_cand) not in _s7_sys.path:
+        _s7_sys.path.insert(0, str(_s7_shared_cand))
+from utilities.global_commerce_routes import create_global_commerce_router as _create_gc_router
+app.include_router(_create_gc_router("jewelry", get_connection, require_admin, _s7_jewelry_price_lookup))

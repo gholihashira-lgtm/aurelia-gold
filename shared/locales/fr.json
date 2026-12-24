@@ -1,0 +1,89 @@
+{
+  "code": "fr",
+  "dir": "ltr",
+  "native": "Français",
+  "choose_lang_title": "Choisissez votre langue et marché",
+  "choose_lang_sub": "La langue, le pays et la devise sont indépendants",
+  "nav": {
+    "catalog": "Catalogue 10 000 articles",
+    "categories": "Catégories",
+    "search": "Rechercher",
+    "cart": "Panier",
+    "wishlist": "Favoris",
+    "track": "Suivi",
+    "market": "Pays & Devise",
+    "language": "Langue",
+    "admin": "Admin"
+  },
+  "hero": {
+    "coffee_title": "Café de Spécialité & 10 000+ Articles Sélectionnés",
+    "coffee_sub": "Catalogue multi-devises avec commande invité sans inscription",
+    "fashion_title": "Mode Architecturale — 10 000+ Pièces Distinctes",
+    "fashion_sub": "Tailles et couleurs réelles, 6 langues, 7 devises, paiement invité",
+    "jewelry_title": "10 000+ Modèles d'Or & Joaillerie au Cours Réel",
+    "jewelry_sub": "Poids en grammes, pureté 14K–24K et conversion multi-devises transparente",
+    "cta": "Explorer le catalogue"
+  },
+  "catalog": {
+    "live_badge": "Catalogue Démo 10 000 Articles",
+    "showing": "Affichage {a}–{b} sur {t} articles",
+    "page_of": "Page {p} sur {tp}",
+    "first": "Début",
+    "prev": "Préc.",
+    "next": "Suiv.",
+    "last": "Fin",
+    "jump": "Aller",
+    "search_ph": "Rechercher parmi 10 000 articles...",
+    "all_cats": "Toutes catégories",
+    "sort_featured": "En vedette",
+    "sort_price_asc": "Prix croissant",
+    "sort_price_desc": "Prix décroissant",
+    "add_to_cart": "Ajouter au panier",
+    "quick_view": "Aperçu rapide",
+    "in_stock": "En stock (Démo)",
+    "out_of_stock": "Rupture",
+    "demo_tag": "Démo",
+    "discount_tag": "Promo",
+    "wishlist_added": "Ajouté aux favoris"
+  },
+  "market": {
+    "title": "Pays, Langue & Devise",
+    "country_label": "Pays / Marché",
+    "currency_label": "Devise",
+    "language_label": "Langue",
+    "rate_info": "Taux de change",
+    "rate_source": "Source",
+    "apply": "Appliquer",
+    "decoupled_note": "Langue, pays et devise sont totalement indépendants."
+  },
+  "checkout": {
+    "title": "Commande Invité (sans compte)",
+    "full_name": "Nom complet",
+    "email": "E-mail de suivi",
+    "phone": "Téléphone",
+    "address": "Adresse de livraison",
+    "coupon": "Code promo (WELCOME10)",
+    "subtotal": "Sous-total",
+    "discount": "Remise",
+    "tax": "TVA",
+    "shipping": "Livraison",
+    "total": "Total TTC",
+    "submit": "Valider la commande invité",
+    "empty_cart": "Votre panier est vide.",
+    "err_required": "Veuillez remplir tous les champs obligatoires.",
+    "success_title": "Commande confirmée",
+    "order_code": "Numéro de commande"
+  },
+  "track": {
+    "title": "Suivre une commande",
+    "order_ph": "Numéro de commande",
+    "email_ph": "E-mail",
+    "btn": "Vérifier",
+    "not_found": "Commande introuvable."
+  },
+  "footer": {
+    "tagline": "Commerce Mondial — Mobile-First, Multilingue & Multi-Devises",
+    "demo_notice": "Transparence : articles de démonstration (Demo/Sample).",
+    "admin_link": "Console Admin"
+  }
+}

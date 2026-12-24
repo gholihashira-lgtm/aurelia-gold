@@ -1,0 +1,89 @@
+{
+  "code": "de",
+  "dir": "ltr",
+  "native": "Deutsch",
+  "choose_lang_title": "Sprache & Markt wählen",
+  "choose_lang_sub": "Sprache, Land und Währung lassen sich unabhängig einstellen",
+  "nav": {
+    "catalog": "10.000-Artikel-Katalog",
+    "categories": "Kategorien",
+    "search": "Suchen",
+    "cart": "Warenkorb",
+    "wishlist": "Merkliste",
+    "track": "Sendungsverfolgung",
+    "market": "Land & Währung",
+    "language": "Sprache",
+    "admin": "Admin"
+  },
+  "hero": {
+    "coffee_title": "Spezialitätenkaffee & 10.000+ ausgewählte Artikel",
+    "coffee_sub": "Mehrsprachiger Beispielkatalog mit transparenter Währungsumrechnung & Gastbestellung",
+    "fashion_title": "Architektonische Mode — 10.000+ eigenständige Modelle",
+    "fashion_sub": "Echte Größen- & Farbvarianten, 6 Sprachen, 7 Währungen, ohne Registrierung",
+    "jewelry_title": "10.000+ Gold- & Schmuckmodelle mit Live-Goldpreis",
+    "jewelry_sub": "Transparentes Gewicht, 14K–24K Feingehalt, Fertigungskosten & Mehrwährungspreise",
+    "cta": "Katalog entdecken"
+  },
+  "catalog": {
+    "live_badge": "10.000-Artikel Beispielkatalog",
+    "showing": "Zeige {a}–{b} von {t} Artikeln",
+    "page_of": "Seite {p} von {tp}",
+    "first": "Erste",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "last": "Letzte",
+    "jump": "Los",
+    "search_ph": "10.000 Artikel durchsuchen (Name oder SKU)...",
+    "all_cats": "Alle Kategorien",
+    "sort_featured": "Empfohlen",
+    "sort_price_asc": "Preis aufsteigend",
+    "sort_price_desc": "Preis absteigend",
+    "add_to_cart": "In den Warenkorb",
+    "quick_view": "Schnellansicht",
+    "in_stock": "Verfügbar (Demo)",
+    "out_of_stock": "Ausverkauft",
+    "demo_tag": "Demo-Artikel",
+    "discount_tag": "Angebot",
+    "wishlist_added": "Auf Merkliste gespeichert"
+  },
+  "market": {
+    "title": "Land, Sprache & Währung",
+    "country_label": "Land / Markt",
+    "currency_label": "Währung",
+    "language_label": "Sprache",
+    "rate_info": "Wechselkurs",
+    "rate_source": "Kursquelle",
+    "apply": "Übernehmen",
+    "decoupled_note": "Sprache, Land und Währung sind unabhängig voneinander wählbar."
+  },
+  "checkout": {
+    "title": "Gastbestellung (ohne Konto)",
+    "full_name": "Vollständiger Name",
+    "email": "E-Mail für Sendungsverfolgung",
+    "phone": "Telefonnummer",
+    "address": "Lieferadresse",
+    "coupon": "Gutscheincode (WELCOME10)",
+    "subtotal": "Zwischensumme",
+    "discount": "Rabatt",
+    "tax": "MwSt.",
+    "shipping": "Versand",
+    "total": "Gesamtbetrag",
+    "submit": "Als Gast bestellen",
+    "empty_cart": "Ihr Warenkorb ist leer.",
+    "err_required": "Bitte füllen Sie alle Pflichtfelder korrekt aus.",
+    "success_title": "Gastbestellung bestätigt",
+    "order_code": "Bestellnummer"
+  },
+  "track": {
+    "title": "Bestellung verfolgen",
+    "order_ph": "Bestellnummer",
+    "email_ph": "E-Mail-Adresse",
+    "btn": "Status prüfen",
+    "not_found": "Keine passende Bestellung gefunden."
+  },
+  "footer": {
+    "tagline": "Globaler Handel — Mobile-First, Mehrsprachig, Mehrwährungsfähig",
+    "demo_notice": "Hinweis: Die Artikel sind strukturierte Demo-/Beispielprodukte.",
+    "admin_link": "Admin-Bereich"
+  }
+}

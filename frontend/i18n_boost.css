@@ -3,6 +3,8 @@
    10,000-Item Pagination Bar + Rich Editorial Content Styling
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
 html[dir="rtl"],
 html[dir="rtl"] body,
 html[dir="rtl"] button,
@@ -17,6 +19,7 @@ html[dir="rtl"] h4 {
   letter-spacing: 0 !important;
 }
 
+/* First-Visit Language Picker Modal */
 .uwp-lang-backdrop {
   position: fixed;
   inset: 0;
@@ -30,9 +33,13 @@ html[dir="rtl"] h4 {
   padding: 20px;
   animation: uwpFadeIn 0.28s ease-out;
 }
-.uwp-lang-backdrop.uwp-hidden { display: none !important; }
-@keyframes uwpFadeIn { from { opacity: 0; } to { opacity: 1; } }
-
+.uwp-lang-backdrop.uwp-hidden {
+  display: none !important;
+}
+@keyframes uwpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .uwp-lang-card {
   width: 100%;
   max-width: 520px;
@@ -53,9 +60,22 @@ html[dir="rtl"] h4 {
   margin-bottom: 10px;
   font-weight: 700;
 }
-.uwp-lang-title { font-size: 22px; font-weight: 800; margin: 0 0 6px; line-height: 1.4; }
-.uwp-lang-sub { font-size: 13.5px; color: #b5b0a6; margin: 0 0 22px; }
-.uwp-lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.uwp-lang-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+.uwp-lang-sub {
+  font-size: 13.5px;
+  color: #b5b0a6;
+  margin: 0 0 22px;
+}
+.uwp-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
 .uwp-lang-btn {
   display: flex;
   align-items: center;
@@ -71,7 +91,8 @@ html[dir="rtl"] h4 {
   text-align: start;
   font-family: 'Vazirmatn', system-ui, sans-serif;
 }
-.uwp-lang-btn:hover, .uwp-lang-btn:focus-visible {
+.uwp-lang-btn:hover,
+.uwp-lang-btn:focus-visible {
   transform: translateY(-2px);
   border-color: #d4af37;
   background: rgba(212, 175, 55, 0.14);
@@ -81,8 +102,16 @@ html[dir="rtl"] h4 {
   border-color: rgba(212, 175, 55, 0.55);
   background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(255, 255, 255, 0.05));
 }
-.uwp-lang-native { font-size: 16px; font-weight: 700; display: block; }
-.uwp-lang-en { font-size: 11.5px; color: #bdb7ac; display: block; }
+.uwp-lang-native {
+  font-size: 16px;
+  font-weight: 700;
+  display: block;
+}
+.uwp-lang-en {
+  font-size: 11.5px;
+  color: #bdb7ac;
+  display: block;
+}
 .uwp-lang-code {
   font-size: 11px;
   font-weight: 700;
@@ -92,6 +121,7 @@ html[dir="rtl"] h4 {
   color: #e8cb68;
 }
 
+/* Floating Language Switcher Pill */
 .uwp-lang-fab {
   position: fixed;
   bottom: 78px;
@@ -112,9 +142,16 @@ html[dir="rtl"] h4 {
   font-family: 'Vazirmatn', system-ui, sans-serif;
   transition: transform 0.15s ease, background 0.15s ease;
 }
-html[dir="rtl"] .uwp-lang-fab { left: auto; right: 16px; }
-.uwp-lang-fab:hover { transform: translateY(-2px); background: #1f1f26; }
+html[dir="rtl"] .uwp-lang-fab {
+  left: auto;
+  right: 16px;
+}
+.uwp-lang-fab:hover {
+  transform: translateY(-2px);
+  background: #1f1f26;
+}
 
+/* 10,000-Item Catalog Stats & Pagination Bar */
 .uwp-catalog-stats {
   display: flex;
   flex-wrap: wrap;
@@ -128,7 +165,12 @@ html[dir="rtl"] .uwp-lang-fab { left: auto; right: 16px; }
   border: 1px solid rgba(128, 128, 128, 0.22);
   font-size: 14px;
 }
-.uwp-catalog-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.uwp-catalog-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
 .uwp-catalog-dot {
   width: 9px;
   height: 9px;
@@ -159,10 +201,25 @@ html[dir="rtl"] .uwp-lang-fab { left: auto; right: 16px; }
   cursor: pointer;
   transition: all 0.15s ease;
 }
-.uwp-pg-btn:hover:not(:disabled) { border-color: #d4af37; background: rgba(212, 175, 55, 0.14); }
-.uwp-pg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.uwp-pg-info { font-size: 14px; font-weight: 700; padding: 0 10px; }
-.uwp-pg-jump { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: 8px; }
+.uwp-pg-btn:hover:not(:disabled) {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.14);
+}
+.uwp-pg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.uwp-pg-info {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 10px;
+}
+.uwp-pg-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: 8px;
+}
 .uwp-pg-input {
   width: 74px;
   padding: 8px 10px;
@@ -174,8 +231,18 @@ html[dir="rtl"] .uwp-lang-fab { left: auto; right: 16px; }
   text-align: center;
 }
 
-.uwp-rich-wrap { max-width: 1280px; margin: 48px auto; padding: 0 20px; }
-.uwp-metrics-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 44px; }
+/* Rich Content Sections */
+.uwp-rich-wrap {
+  max-width: 1280px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+.uwp-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 44px;
+}
 .uwp-metric-box {
   padding: 22px 18px;
   border-radius: 16px;
@@ -183,11 +250,32 @@ html[dir="rtl"] .uwp-lang-fab { left: auto; right: 16px; }
   background: rgba(128, 128, 128, 0.06);
   text-align: center;
 }
-.uwp-metric-num { font-size: 28px; font-weight: 800; color: #c9a227; margin-bottom: 4px; }
-.uwp-metric-lbl { font-size: 13.5px; opacity: 0.85; }
-.uwp-rich-heading { font-size: clamp(22px, 3vw, 32px); font-weight: 800; margin: 0 0 8px; }
-.uwp-rich-sub { font-size: 15px; opacity: 0.8; margin: 0 0 24px; }
-.uwp-journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 48px; }
+.uwp-metric-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: #c9a227;
+  margin-bottom: 4px;
+}
+.uwp-metric-lbl {
+  font-size: 13.5px;
+  opacity: 0.85;
+}
+.uwp-rich-heading {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+.uwp-rich-sub {
+  font-size: 15px;
+  opacity: 0.8;
+  margin: 0 0 24px;
+}
+.uwp-journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 48px;
+}
 .uwp-journal-card {
   border-radius: 16px;
   overflow: hidden;
@@ -196,22 +284,67 @@ html[dir="rtl"] .uwp-lang-fab { left: auto; right: 16px; }
   display: flex;
   flex-direction: column;
 }
-.uwp-journal-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
-.uwp-journal-body { padding: 18px; }
-.uwp-journal-tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #c9a227; margin-bottom: 8px; }
-.uwp-journal-body h3 { font-size: 17px; margin: 0 0 8px; line-height: 1.45; }
-.uwp-journal-body p { font-size: 13.5px; opacity: 0.82; line-height: 1.7; margin: 0; }
-.uwp-faq-list { display: grid; gap: 12px; }
+.uwp-journal-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+.uwp-journal-body {
+  padding: 18px;
+}
+.uwp-journal-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c9a227;
+  margin-bottom: 8px;
+}
+.uwp-journal-body h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+.uwp-journal-body p {
+  font-size: 13.5px;
+  opacity: 0.82;
+  line-height: 1.7;
+  margin: 0;
+}
+.uwp-faq-list {
+  display: grid;
+  gap: 12px;
+}
 .uwp-faq-item {
   border-radius: 14px;
   border: 1px solid rgba(128, 128, 128, 0.22);
   background: rgba(128, 128, 128, 0.05);
   padding: 14px 18px;
 }
-.uwp-faq-item summary { font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-.uwp-faq-item summary::after { content: '+'; font-size: 20px; color: #c9a227; }
-.uwp-faq-item[open] summary::after { content: '−'; }
-.uwp-faq-item p { margin: 12px 0 0; font-size: 14px; opacity: 0.85; line-height: 1.75; }
+.uwp-faq-item summary {
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.uwp-faq-item summary::after {
+  content: '+';
+  font-size: 20px;
+  color: #c9a227;
+}
+.uwp-faq-item[open] summary::after {
+  content: '−';
+}
+.uwp-faq-item p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.75;
+}
 
 @media (max-width: 900px) {
   .uwp-metrics-strip { grid-template-columns: repeat(2, 1fr); }

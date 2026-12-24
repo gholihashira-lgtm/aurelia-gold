@@ -1,0 +1,425 @@
+/* ==========================================================================
+   SESSION 7 — TRUE MOBILE-FIRST GLOBAL COMMERCE STYLESHEET
+   Built with CSS Logical Properties for true RTL (fa/ar) & LTR (en/de/fr/tr)
+   Tested across: 320, 360, 375, 390, 412, 430, 768, 1024, 1440, 1920px
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, video, svg, canvas, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* True Persian/Arabic RTL Typography */
+html[dir="rtl"],
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .s7-arrow-flip {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Remove Public Customer Login / Register UI (Admin remains protected in footer/console) */
+[data-auth-public],
+#btnLogin, #btnAuth, #btnOpenAuth, #btnAccount, #btnRegister,
+.nav-auth-btn, .auth-trigger-public {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. DEDICATED MOBILE-FIRST GLOBAL UTILITY BAR (Top sticky bar)
+   ========================================================================== */
+.s7-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 9400;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 8px;
+  padding-inline: 12px;
+  background: rgba(16, 16, 20, 0.96);
+  color: #f6f4ef;
+  border-block-end: 1px solid rgba(212, 175, 55, 0.35);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 100vw;
+}
+
+.s7-topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.s7-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding-block: 6px;
+  padding-inline: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f6f4ef;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.s7-pill-btn:hover, .s7-pill-btn:focus-visible {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.2);
+}
+.s7-pill-accent {
+  border-color: rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.18);
+  color: #f7e29a;
+}
+
+.s7-badge-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   2. DEDICATED MOBILE NAVIGATION DRAWER (Logical inset-inline-start)
+   ========================================================================== */
+.s7-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99000;
+  background: rgba(8, 8, 12, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-start;
+}
+.s7-drawer-backdrop.s7-hidden { display: none !important; }
+
+.s7-drawer {
+  width: min(340px, 88vw);
+  height: 100dvh;
+  background: #141418;
+  color: #f6f4ef;
+  border-inline-end: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 18px 16px 32px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.s7-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 12px;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.12);
+}
+.s7-drawer-title { font-size: 16px; font-weight: 800; color: #d4af37; }
+.s7-close-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.s7-cat-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.s7-cat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f6f4ef;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: start;
+}
+.s7-cat-btn:hover { border-color: #d4af37; background: rgba(212, 175, 55, 0.14); }
+
+/* ==========================================================================
+   3. MOBILE-FIRST STICKY BOTTOM BAR (Phones < 900px)
+   ========================================================================== */
+.s7-bottom-bar {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 9450;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(16, 16, 20, 0.98);
+  border-block-start: 1px solid rgba(212, 175, 55, 0.35);
+  padding-block: 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding-inline: 4px;
+}
+.s7-bottom-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  border: none;
+  background: transparent;
+  color: #e6e2da;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px;
+}
+.s7-bottom-btn span.s7-ico { font-size: 17px; line-height: 1; }
+@media (min-width: 900px) {
+  .s7-bottom-bar { display: none; }
+}
+@media (max-width: 899px) {
+  body { padding-block-end: 66px !important; }
+  .uwp-lang-fab { display: none !important; }
+}
+
+/* ==========================================================================
+   4. MOBILE-FIRST HERO & 2-COLUMN PRODUCT GRID REDESIGN
+   ========================================================================== */
+@media (max-width: 767px) {
+  #heroSection, #heroCampaign, #agHero, .hero, .hero-section {
+    min-height: 48vh !important;
+    padding-block: 28px !important;
+    padding-inline: 14px !important;
+  }
+  h1, .hero h1, .hero-title {
+    font-size: clamp(22px, 6.2vw, 32px) !important;
+    line-height: 1.3 !important;
+  }
+  header nav, .nav-links, #ncNav, #a9Nav, #agNav {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Product Grid: 1-col on 320px, 2-col on 360px-767px, 3-col on 768px-1023px, 4-col on 1024px+ */
+#productGrid, #catalogGrid, #jewelryGrid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+@media (min-width: 350px) {
+  #productGrid, #catalogGrid, #jewelryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+@media (min-width: 768px) {
+  #productGrid, #catalogGrid, #jewelryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+@media (min-width: 1024px) {
+  #productGrid, #catalogGrid, #jewelryGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+}
+
+#productGrid > *, #catalogGrid > *, #jewelryGrid > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+#productGrid img, #catalogGrid img, #jewelryGrid img {
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+.s7-price-local {
+  display: inline-block;
+  font-weight: 800;
+  color: #d4af37;
+  font-size: 14px;
+  margin-block: 4px;
+}
+.s7-demo-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding-block: 2px;
+  padding-inline: 7px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.18);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  margin-block-end: 4px;
+}
+.s7-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 8px;
+}
+.s7-card-btn {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding-inline: 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.16);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE MODALS (Market/Currency, Guest Checkout, Order Tracking)
+   ========================================================================== */
+.s7-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99500;
+  background: rgba(8, 8, 12, 0.84);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.s7-modal-backdrop.s7-hidden { display: none !important; }
+
+.s7-modal-box {
+  width: min(560px, calc(100vw - 24px));
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #141418;
+  color: #f6f4ef;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+.s7-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-block-end: 12px;
+}
+.s7-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #dcd7cc;
+}
+.s7-field input, .s7-field select, .s7-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding-block: 10px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 14px;
+}
+.s7-field select option { background: #141418; color: #fff; }
+
+.s7-primary-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #d4af37, #b89122);
+  color: #111;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.s7-primary-btn:hover { filter: brightness(1.06); }
+
+.s7-alert-err {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fecaca;
+  font-size: 13px;
+  margin-block-end: 12px;
+}
+.s7-alert-ok {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #bbf7d0;
+  font-size: 13.5px;
+  margin-block-end: 12px;
+}
+
+.s7-summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 6px;
+  font-size: 13.5px;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+}
+.s7-summary-total {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f7e29a;
+  border-block-end: none;
+  padding-block-start: 10px;
+}
+
+/* Ensure all existing site modals never overflow narrow mobile screens */
+.modal, .modal-content, .drawer, [role="dialog"] {
+  max-width: calc(100vw - 16px) !important;
+}

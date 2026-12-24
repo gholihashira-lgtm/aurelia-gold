@@ -34,7 +34,12 @@
     fa: {
       showing: (a, b, t) => `نمایش ${toFaNum(a)} تا ${toFaNum(b)} از ${toFaNum(t)} محصول یکتا`,
       pageOf: (p, tp) => `صفحه ${toFaNum(p)} از ${toFaNum(tp)}`,
-      first: 'اولین', prev: 'قبلی', next: 'بعدی', last: 'آخرین', jump: 'برو', jumpPh: 'صفحه...',
+      first: 'اولین',
+      prev: 'قبلی',
+      next: 'بعدی',
+      last: 'آخرین',
+      jump: 'برو',
+      jumpPh: 'صفحه...',
       searchPh: 'جست‌وجو در میان ۱۰٬۰۰۰ محصول (فارسی یا انگلیسی)...',
       liveCatalog: 'کاتالوگ فعال ۱۰٬۰۰۰ محصولی',
       metrics: [
@@ -55,12 +60,19 @@
       },
       faqTitle: 'پرسش‌های متداول',
       faqSub: 'پاسخ سریع به مهم‌ترین سؤالات درباره سفارش، ارسال، اصالت و خدمات ما',
-      langBtn: '🌐 فارسی', addBtn: 'افزودن به سبد', detailsBtn: 'جزئیات محصول',
+      langBtn: '🌐 فارسی',
+      addBtn: 'افزودن به سبد',
+      detailsBtn: 'جزئیات محصول',
     },
     en: {
       showing: (a, b, t) => `Showing ${a.toLocaleString()}–${b.toLocaleString()} of ${t.toLocaleString()} unique items`,
       pageOf: (p, tp) => `Page ${p.toLocaleString()} of ${tp.toLocaleString()}`,
-      first: 'First', prev: 'Prev', next: 'Next', last: 'Last', jump: 'Go', jumpPh: 'Page...',
+      first: 'First',
+      prev: 'Prev',
+      next: 'Next',
+      last: 'Last',
+      jump: 'Go',
+      jumpPh: 'Page...',
       searchPh: 'Search across 10,000 curated items...',
       liveCatalog: 'Live 10,000-Item Catalog',
       metrics: [
@@ -81,46 +93,84 @@
       },
       faqTitle: 'Frequently Asked Questions',
       faqSub: 'Everything you need to know about our 10,000-item catalog, delivery, and authenticity.',
-      langBtn: '🌐 English', addBtn: 'Add to Bag', detailsBtn: 'View Details',
+      langBtn: '🌐 English',
+      addBtn: 'Add to Bag',
+      detailsBtn: 'View Details',
     },
     ar: {
       showing: (a, b, t) => `عرض ${a.toLocaleString()} إلى ${b.toLocaleString()} من أصل ${t.toLocaleString()} منتج`,
       pageOf: (p, tp) => `صفحة ${p} من ${tp}`,
-      first: 'الأولى', prev: 'السابق', next: 'التالي', last: 'الأخيرة', jump: 'انتقال', jumpPh: 'صفحة...',
-      searchPh: 'ابحث في ١٠٬٠٠٠ منتج...', liveCatalog: 'كتالوج مباشر من ١٠٬٠٠٠ منتج',
+      first: 'الأولى',
+      prev: 'السابق',
+      next: 'التالي',
+      last: 'الأخيرة',
+      jump: 'انتقال',
+      jumpPh: 'صفحة...',
+      searchPh: 'ابحث في ١٠٬٠٠٠ منتج...',
+      liveCatalog: 'كتالوج مباشر من ١٠٬٠٠٠ منتج',
       metrics: [
-        { num: '10,000+', lbl: 'منتج فريد ومتنوع' }, { num: '54+', lbl: 'معرض صور عالي الدقة' },
-        { num: '24/7', lbl: 'طلب مباشر على مدار الساعة' }, { num: '100%', lbl: 'ضمان الأصالة والجودة' },
+        { num: '10,000+', lbl: 'منتج فريد ومتنوع' },
+        { num: '54+', lbl: 'معرض صور عالي الدقة' },
+        { num: '24/7', lbl: 'طلب مباشر على مدار الساعة' },
+        { num: '100%', lbl: 'ضمان الأصالة والجودة' },
       ],
       journalTitle: { coffee: 'مجلة نوار للقهوة المختصة', fashion: 'مجلة أتيليه 09 للأزياء', jewelry: 'دليل أوريليا للذهب والمجوهرات' },
       journalSub: { coffee: 'قصص المزارع المختصة والتحميص الدقيق.', fashion: 'أرقى الأقمشة والتصاميم المعاصرة.', jewelry: 'شفافية كاملة في تسعير الذهب اللحظي.' },
-      faqTitle: 'الأسئلة الشائعة', faqSub: 'إجابات سريعة حول الطلب والشحن والضمان.', langBtn: '🌐 العربية', addBtn: 'أضف للسلة', detailsBtn: 'التفاصيل',
+      faqTitle: 'الأسئلة الشائعة',
+      faqSub: 'إجابات سريعة حول الطلب والشحن والضمان.',
+      langBtn: '🌐 العربية',
+      addBtn: 'أضف للسلة',
+      detailsBtn: 'التفاصيل',
     },
     fr: {
       showing: (a, b, t) => `Affichage ${a.toLocaleString()}–${b.toLocaleString()} sur ${t.toLocaleString()} articles`,
       pageOf: (p, tp) => `Page ${p} sur ${tp}`,
-      first: 'Début', prev: 'Préc.', next: 'Suiv.', last: 'Fin', jump: 'Aller', jumpPh: 'Page...',
-      searchPh: 'Rechercher parmi 10 000 articles...', liveCatalog: 'Catalogue actif de 10 000 articles',
+      first: 'Début',
+      prev: 'Préc.',
+      next: 'Suiv.',
+      last: 'Fin',
+      jump: 'Aller',
+      jumpPh: 'Page...',
+      searchPh: 'Rechercher parmi 10 000 articles...',
+      liveCatalog: 'Catalogue actif de 10 000 articles',
       metrics: [
-        { num: '10 000+', lbl: 'Articles uniques' }, { num: '54+', lbl: 'Visuels HD WebP' },
-        { num: '24/7', lbl: 'Commande en ligne' }, { num: '100%', lbl: 'Authenticité certifiée' },
+        { num: '10 000+', lbl: 'Articles uniques' },
+        { num: '54+', lbl: 'Visuels HD WebP' },
+        { num: '24/7', lbl: 'Commande en ligne' },
+        { num: '100%', lbl: 'Authenticité certifiée' },
       ],
       journalTitle: { coffee: 'Journal de Torréfaction NOIRÉ', fashion: 'Journal Éditorial ATELIER 09', jewelry: 'Guide Haute Joaillerie AURELIA' },
       journalSub: { coffee: 'Micro-lots d’exception et méthodes d’extraction.', fashion: 'Matières nobles et coupes architecturales.', jewelry: 'Prix de l’or en direct et poinçons certifiés.' },
-      faqTitle: 'Questions Fréquentes', faqSub: 'Tout savoir sur nos collections, la livraison et les garanties.', langBtn: '🌐 Français', addBtn: 'Ajouter', detailsBtn: 'Détails',
+      faqTitle: 'Questions Fréquentes',
+      faqSub: 'Tout savoir sur nos collections, la livraison et les garanties.',
+      langBtn: '🌐 Français',
+      addBtn: 'Ajouter',
+      detailsBtn: 'Détails',
     },
     tr: {
       showing: (a, b, t) => `${t.toLocaleString()} üründen ${a.toLocaleString()}–${b.toLocaleString()} arası gösteriliyor`,
       pageOf: (p, tp) => `Sayfa ${p} / ${tp}`,
-      first: 'İlk', prev: 'Önceki', next: 'Sonraki', last: 'Son', jump: 'Git', jumpPh: 'Sayfa...',
-      searchPh: '10.000 ürün içinde ara...', liveCatalog: '10.000 Ürünlük Canlı Katalog',
+      first: 'İlk',
+      prev: 'Önceki',
+      next: 'Sonraki',
+      last: 'Son',
+      jump: 'Git',
+      jumpPh: 'Sayfa...',
+      searchPh: '10.000 ürün içinde ara...',
+      liveCatalog: '10.000 Ürünlük Canlı Katalog',
       metrics: [
-        { num: '10.000+', lbl: 'Benzersiz Ürün' }, { num: '54+', lbl: 'Yüksek Çözünürlüklü Galeri' },
-        { num: '7/24', lbl: 'Kesintisiz Online Sipariş' }, { num: '%100', lbl: 'Orijinallik Garantisi' },
+        { num: '10.000+', lbl: 'Benzersiz Ürün' },
+        { num: '54+', lbl: 'Yüksek Çözünürlüklü Galeri' },
+        { num: '7/24', lbl: 'Kesintisiz Online Sipariş' },
+        { num: '%100', lbl: 'Orijinallik Garantisi' },
       ],
       journalTitle: { coffee: 'NOIRÉ Kavurma Günlüğü', fashion: 'ATELIER 09 Moda Günlüğü', jewelry: 'AURELIA Altın ve Mücevher Rehberi' },
       journalSub: { coffee: 'Seçkin çekirdekler ve nitelikli demleme teknikleri.', fashion: 'Zamansız kesimler ve doğal kumaşlar.', jewelry: 'Canlı altın kuru ile şeffaf fiyatlandırma.' },
-      faqTitle: 'Sıkça Sorulan Sorular', faqSub: 'Sipariş, teslimat ve sertifikalar hakkında hızlı yanıtlar.', langBtn: '🌐 Türkçe', addBtn: 'Sepete Ekle', detailsBtn: 'Detaylar',
+      faqTitle: 'Sıkça Sorulan Sorular',
+      faqSub: 'Sipariş, teslimat ve sertifikalar hakkında hızlı yanıtlar.',
+      langBtn: '🌐 Türkçe',
+      addBtn: 'Sepete Ekle',
+      detailsBtn: 'Detaylar',
     },
   };
 
@@ -208,40 +258,74 @@
     },
   };
 
+  // Persian translations for common static headings & nav links across all 3 sites
   const PHRASE_MAP_FA = {
-    'Menu': 'منو', 'Catalog': 'کاتالوگ محصولات', 'Collections': 'کالکشن‌ها', 'Collection': 'کالکشن',
-    'Shop': 'فروشگاه', 'Story': 'داستان ما', 'About': 'درباره ما', 'Reserve': 'رزرو میز',
-    'Reservations': 'رزروها', 'Reviews': 'نظرات مشتریان', 'Contact': 'تماس با ما', 'Admin': 'پنل مدیریت',
-    'Sign In': 'ورود / ثبت‌نام', 'Login': 'ورود', 'Account': 'حساب کاربری', 'Cart': 'سبد خرید',
-    'Bag': 'کیف خرید', 'Vault': 'خزانه خرید', 'Wishlist': 'علاقه‌مندی‌ها', 'Saved': 'ذخیره‌شده‌ها',
-    'Track Order': 'پیگیری سفارش', 'Lookbook': 'لوک‌بوک', 'Bespoke': 'سفارش اختصاصی',
-    'Appointments': 'رزرو مشاوره', 'Gold Rates': 'نرخ لحظه‌ای طلا', 'All': 'همه', 'Featured': 'برگزیده',
-    'Price: Low to High': 'قیمت: ارزان‌ترین', 'Price: High to Low': 'قیمت: گران‌ترین', 'Newest': 'جدیدترین‌ها',
-    'Order Now': 'سفارش آنلاین', 'Explore Menu': 'مشاهده ۱۰٬۰۰۰ محصول', 'Explore Collection': 'مشاهده ۱۰٬۰۰۰ محصول',
-    'Shop Collection': 'مشاهده ۱۰٬۰۰۰ محصول', 'Explore Vault': 'ورود به خزانه ۱۰٬۰۰۰ قطعه',
+    'Menu': 'منو',
+    'Catalog': 'کاتالوگ محصولات',
+    'Collections': 'کالکشن‌ها',
+    'Collection': 'کالکشن',
+    'Shop': 'فروشگاه',
+    'Story': 'داستان ما',
+    'About': 'درباره ما',
+    'Reserve': 'رزرو میز',
+    'Reservations': 'رزروها',
+    'Reviews': 'نظرات مشتریان',
+    'Contact': 'تماس با ما',
+    'Admin': 'پنل مدیریت',
+    'Sign In': 'ورود / ثبت‌نام',
+    'Login': 'ورود',
+    'Account': 'حساب کاربری',
+    'Cart': 'سبد خرید',
+    'Bag': 'کیف خرید',
+    'Vault': 'خزانه خرید',
+    'Wishlist': 'علاقه‌مندی‌ها',
+    'Saved': 'ذخیره‌شده‌ها',
+    'Track Order': 'پیگیری سفارش',
+    'Lookbook': 'لوک‌بوک',
+    'Bespoke': 'سفارش اختصاصی',
+    'Appointments': 'رزرو مشاوره',
+    'Gold Rates': 'نرخ لحظه‌ای طلا',
+    'All': 'همه',
+    'Featured': 'برگزیده',
+    'Price: Low to High': 'قیمت: ارزان‌ترین',
+    'Price: High to Low': 'قیمت: گران‌ترین',
+    'Newest': 'جدیدترین‌ها',
+    'Order Now': 'سفارش آنلاین',
+    'Explore Menu': 'مشاهده ۱۰٬۰۰۰ محصول',
+    'Explore Collection': 'مشاهده ۱۰٬۰۰۰ محصول',
+    'Shop Collection': 'مشاهده ۱۰٬۰۰۰ محصول',
+    'Explore Vault': 'ورود به خزانه ۱۰٬۰۰۰ قطعه',
   };
 
-  function toFaNum(n) { return String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+  function toFaNum(n) {
+    return String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  }
 
-  let currentLang = localStorage.getItem('uwp_lang') || '';
+  let currentLang = (new URLSearchParams(location.search).get('lang')) || localStorage.getItem('s7_lang') || localStorage.getItem('uwp_lang') || '';
   window.__UWP_PAGE = 1;
   window.__UWP_LIMIT = 24;
   window.__UWP_META = { total: 10000, page: 1, total_pages: 417, limit: 24 };
 
+  // --------------------------------------------------------------------------
+  // 1. Intercept fetch('/api/products...') to inject page & limit & read total
+  // --------------------------------------------------------------------------
   const origFetch = window.fetch.bind(window);
   window.fetch = async function (input, init) {
     let url = typeof input === 'string' ? input : (input && input.url) || '';
     const isProductsApi = url.includes('/api/products') && !url.match(/\/api\/products\/[^?]+/);
     if (isProductsApi) {
       const sep = url.includes('?') ? '&' : '?';
-      if (!url.includes('page=')) url = `${url}${sep}page=${window.__UWP_PAGE}&limit=${window.__UWP_LIMIT}`;
+      if (!url.includes('page=')) {
+        url = `${url}${sep}page=${window.__UWP_PAGE}&limit=${window.__UWP_LIMIT}`;
+      }
       if (typeof input === 'string') input = url;
       else input = new Request(url, input);
     }
     const resp = await origFetch(input, init);
     if (isProductsApi) {
       try {
-        const data = await resp.clone().json();
+        const clone = resp.clone();
+        const data = await clone.json();
         if (data && typeof data.total === 'number') {
           window.__UWP_META = {
             total: data.total,
@@ -261,11 +345,14 @@
 
   function triggerProductsReload() {
     const sortEl = document.getElementById(SORT_ID);
-    if (sortEl) sortEl.dispatchEvent(new Event('change', { bubbles: true }));
+    if (sortEl) {
+      sortEl.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     const grid = document.getElementById(GRID_ID);
     if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // Reset to page 1 when user types in search or changes filters
   function bindFilterReset() {
     const ids = [SEARCH_ID, SORT_ID, 'fSize', 'fColor', 'fMaterial', 'fInStock', 'gKarat', 'gType', 'gStone', 'gGift'];
     ids.forEach((id) => {
@@ -273,7 +360,9 @@
       if (!el || el.dataset.uwpBound) return;
       el.dataset.uwpBound = '1';
       el.addEventListener('input', () => { window.__UWP_PAGE = 1; }, true);
-      el.addEventListener('change', (ev) => { if (ev.isTrusted) window.__UWP_PAGE = 1; }, true);
+      el.addEventListener('change', (ev) => {
+        if (ev.isTrusted) window.__UWP_PAGE = 1;
+      }, true);
     });
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-category], [data-collection], .cat-pill, .filter-pill, .tab-btn');
@@ -281,6 +370,9 @@
     }, true);
   }
 
+  // --------------------------------------------------------------------------
+  // 2. Render 10,000-Item Stats Bar & Pagination Controls
+  // --------------------------------------------------------------------------
   function renderPaginationUI() {
     const grid = document.getElementById(GRID_ID);
     if (!grid || !grid.parentNode) return;
@@ -339,6 +431,9 @@
     }
   }
 
+  // --------------------------------------------------------------------------
+  // 3. First-Visit Language Picker Modal + Floating Switcher
+  // --------------------------------------------------------------------------
   function buildLanguageModal() {
     if (document.getElementById('uwpLangModal')) return;
     const backdrop = document.createElement('div');
@@ -366,11 +461,13 @@
 
     backdrop.querySelectorAll('[data-select-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setLanguage(btn.getAttribute('data-select-lang'));
+        const code = btn.getAttribute('data-select-lang');
+        setLanguage(code);
         backdrop.classList.add('uwp-hidden');
       });
     });
 
+    // Floating language switcher button
     const fab = document.createElement('button');
     fab.id = 'uwpLangFab';
     fab.type = 'button';
@@ -383,6 +480,7 @@
     const dict = UI_DICT[langCode] || UI_DICT.en;
     const fab = document.getElementById('uwpLangFab');
     if (fab) fab.textContent = dict.langBtn;
+
     const searchEl = document.getElementById(SEARCH_ID);
     if (searchEl) searchEl.placeholder = dict.searchPh;
 
@@ -392,12 +490,16 @@
         if (el.children.length === 0) {
           const raw = (el.dataset.uwpOrig || el.textContent).trim();
           if (!el.dataset.uwpOrig) el.dataset.uwpOrig = raw;
-          if (PHRASE_MAP_FA[raw]) el.textContent = PHRASE_MAP_FA[raw];
+          if (PHRASE_MAP_FA[raw]) {
+            el.textContent = PHRASE_MAP_FA[raw];
+          }
         }
       });
       localizeProductCards();
     } else if (langCode === 'en') {
-      document.querySelectorAll('[data-uwp-orig]').forEach((el) => { el.textContent = el.dataset.uwpOrig; });
+      document.querySelectorAll('[data-uwp-orig]').forEach((el) => {
+        el.textContent = el.dataset.uwpOrig;
+      });
     }
   }
 
@@ -408,7 +510,9 @@
     grid.querySelectorAll('p, .product-desc, .card-desc, .desc').forEach((el) => {
       const txt = el.textContent || '';
       const idx = txt.indexOf('فارسی:');
-      if (idx !== -1) el.textContent = txt.slice(idx + 6).trim();
+      if (idx !== -1) {
+        el.textContent = txt.slice(idx + 6).trim();
+      }
     });
     grid.querySelectorAll('button').forEach((btn) => {
       const t = (btn.dataset.uwpOrig || btn.textContent).trim();
@@ -418,6 +522,9 @@
     });
   }
 
+  // --------------------------------------------------------------------------
+  // 4. Inject Rich Editorial Content Sections (Metrics, Journal, FAQ)
+  // --------------------------------------------------------------------------
   function renderRichContent(langCode) {
     const dict = UI_DICT[langCode] || UI_DICT.en;
     const langKey = langCode === 'fa' ? 'fa' : 'en';
@@ -443,6 +550,7 @@
           </div>
         `).join('')}
       </div>
+
       <h2 class="uwp-rich-heading">${dict.journalTitle[SITE_TYPE]}</h2>
       <p class="uwp-rich-sub">${dict.journalSub[SITE_TYPE]}</p>
       <div class="uwp-journal-grid">
@@ -457,6 +565,7 @@
           </article>
         `).join('')}
       </div>
+
       <h2 class="uwp-rich-heading">${dict.faqTitle}</h2>
       <p class="uwp-rich-sub">${dict.faqSub}</p>
       <div class="uwp-faq-list">
@@ -484,8 +593,10 @@
   function boot() {
     buildLanguageModal();
     bindFilterReset();
-    if (currentLang) setLanguage(currentLang);
-    else {
+    if (currentLang) {
+      setLanguage(currentLang);
+    } else {
+      // Show rich content in default bilingual state behind modal
       const fab = document.getElementById('uwpLangFab');
       if (fab) fab.textContent = '🌐 زبان / Language';
       renderPaginationUI();
@@ -493,6 +604,9 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();
