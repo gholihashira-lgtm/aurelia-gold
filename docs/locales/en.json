@@ -1,0 +1,89 @@
+{
+  "code": "en",
+  "dir": "ltr",
+  "native": "English",
+  "choose_lang_title": "Choose Your Language & Market",
+  "choose_lang_sub": "Language, country, and currency are configured independently",
+  "nav": {
+    "catalog": "10,000-Item Catalog",
+    "categories": "Categories",
+    "search": "Search",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "track": "Track Order",
+    "market": "Market & Currency",
+    "language": "Language",
+    "admin": "Admin"
+  },
+  "hero": {
+    "coffee_title": "Specialty Coffee & 10,000+ Curated Roastery Items",
+    "coffee_sub": "Multi-market sample catalog with transparent FX pricing & instant Guest Checkout",
+    "fashion_title": "Architectural Minimalist Fashion — 10,000+ Distinct Pieces",
+    "fashion_sub": "Real size & color variant inventory, 6 languages, 7 currencies, zero signup friction",
+    "jewelry_title": "10,000+ Fine Gold Models with Live Spot Valuation",
+    "jewelry_sub": "Transparent gram weight, 14K–24K purity, making charge & multi-currency pricing",
+    "cta": "Explore Catalog"
+  },
+  "catalog": {
+    "live_badge": "10,000-Item Sample Catalog",
+    "showing": "Showing {a}–{b} of {t} items",
+    "page_of": "Page {p} of {tp}",
+    "first": "First",
+    "prev": "Prev",
+    "next": "Next",
+    "last": "Last",
+    "jump": "Go",
+    "search_ph": "Search 10,000 items (name, Persian, or SKU)...",
+    "all_cats": "All Categories",
+    "sort_featured": "Featured",
+    "sort_price_asc": "Price: Low to High",
+    "sort_price_desc": "Price: High to Low",
+    "add_to_cart": "Add to Cart",
+    "quick_view": "Quick View",
+    "in_stock": "In Stock (Sample)",
+    "out_of_stock": "Out of Stock",
+    "demo_tag": "Sample Catalog",
+    "discount_tag": "Sale",
+    "wishlist_added": "Saved to Wishlist"
+  },
+  "market": {
+    "title": "Market, Language & Currency",
+    "country_label": "Country / Market",
+    "currency_label": "Currency",
+    "language_label": "Interface Language",
+    "rate_info": "Exchange Rate",
+    "rate_source": "Rate Source",
+    "apply": "Apply Settings",
+    "decoupled_note": "Language, country, and currency are independent—combine any language with any currency."
+  },
+  "checkout": {
+    "title": "Guest Checkout (No Account Needed)",
+    "full_name": "Full Name",
+    "email": "Email for Order Tracking",
+    "phone": "Phone Number",
+    "address": "Delivery Address",
+    "coupon": "Promo Code (Optional: WELCOME10)",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "tax": "Market Tax",
+    "shipping": "Shipping",
+    "total": "Final Total",
+    "submit": "Place Guest Order",
+    "empty_cart": "Your cart is empty.",
+    "err_required": "Please complete all required fields with valid information.",
+    "success_title": "Guest Order Confirmed",
+    "order_code": "Order Number"
+  },
+  "track": {
+    "title": "Track Guest Order",
+    "order_ph": "Order Number (e.g. NC-G-...)",
+    "email_ph": "Email used at checkout",
+    "btn": "Track Status",
+    "not_found": "No order matched that number and email."
+  },
+  "footer": {
+    "tagline": "Global Commerce — Mobile-First, Multilingual, Multi-Currency & Guest Checkout",
+    "demo_notice": "Transparency Notice: Catalog records are structured Demo/Sample items and not live warehouse stock.",
+    "admin_link": "Admin Console (Protected)"
+  }
+}

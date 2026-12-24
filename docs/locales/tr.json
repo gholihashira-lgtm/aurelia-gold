@@ -1,0 +1,89 @@
+{
+  "code": "tr",
+  "dir": "ltr",
+  "native": "Türkçe",
+  "choose_lang_title": "Dil ve Pazar Seçin",
+  "choose_lang_sub": "Dil, ülke ve para birimi birbirinden bağımsızdır",
+  "nav": {
+    "catalog": "10.000 Ürün Kataloğu",
+    "categories": "Kategoriler",
+    "search": "Ara",
+    "cart": "Sepet",
+    "wishlist": "Favoriler",
+    "track": "Sipariş Takip",
+    "market": "Ülke & Para Birimi",
+    "language": "Dil",
+    "admin": "Yönetici"
+  },
+  "hero": {
+    "coffee_title": "Nitelikli Kahve & 10.000+ Seçkin Ürün",
+    "coffee_sub": "Çoklu para birimi ve üyeliksiz misafir siparişi",
+    "fashion_title": "Minimalist Mimari Moda — 10.000+ Özgün Parça",
+    "fashion_sub": "Gerçek beden ve renk varyantları, 6 dil, 7 para birimi",
+    "jewelry_title": "Canlı Altın Kuruyla 10.000+ Altın ve Mücevher",
+    "jewelry_sub": "Şeffaf gram ağırlığı, 14K–24K ayar ve anlık kur dönüşümü",
+    "cta": "Kataloğu Keşfet"
+  },
+  "catalog": {
+    "live_badge": "10.000 Ürünlük Demo Katalog",
+    "showing": "{t} üründen {a}–{b} gösteriliyor",
+    "page_of": "Sayfa {p} / {tp}",
+    "first": "İlk",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "last": "Son",
+    "jump": "Git",
+    "search_ph": "10.000 ürün içinde ara...",
+    "all_cats": "Tüm Kategoriler",
+    "sort_featured": "Öne Çıkanlar",
+    "sort_price_asc": "En Düşük Fiyat",
+    "sort_price_desc": "En Yüksek Fiyat",
+    "add_to_cart": "Sepete Ekle",
+    "quick_view": "Hızlı Bakış",
+    "in_stock": "Stokta (Demo)",
+    "out_of_stock": "Tükendi",
+    "demo_tag": "Demo Ürün",
+    "discount_tag": "İndirim",
+    "wishlist_added": "Favorilere eklendi"
+  },
+  "market": {
+    "title": "Ülke, Dil & Para Birimi",
+    "country_label": "Ülke / Pazar",
+    "currency_label": "Para Birimi",
+    "language_label": "Dil",
+    "rate_info": "Döviz Kuru",
+    "rate_source": "Kaynak",
+    "apply": "Uygula",
+    "decoupled_note": "Dil, ülke ve para birimi bağımsız olarak seçilebilir."
+  },
+  "checkout": {
+    "title": "Üyeliksiz Misafir Siparişi",
+    "full_name": "Ad Soyad",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "address": "Teslimat Adresi",
+    "coupon": "İndirim Kodu (WELCOME10)",
+    "subtotal": "Ara Toplam",
+    "discount": "İndirim",
+    "tax": "Vergi",
+    "shipping": "Kargo",
+    "total": "Genel Toplam",
+    "submit": "Misafir Siparişi Ver",
+    "empty_cart": "Sepetiniz boş.",
+    "err_required": "Lütfen tüm zorunlu alanları geçerli şekilde doldurun.",
+    "success_title": "Siparişiniz Onaylandı",
+    "order_code": "Sipariş Numarası"
+  },
+  "track": {
+    "title": "Sipariş Takibi",
+    "order_ph": "Sipariş Numarası",
+    "email_ph": "E-posta",
+    "btn": "Sorgula",
+    "not_found": "Sipariş bulunamadı."
+  },
+  "footer": {
+    "tagline": "Küresel Ticaret — Mobil Öncelikli, Çok Dilli & Çoklu Para Birimi",
+    "demo_notice": "Not: Katalogdaki ürünler örnek (Demo) kayıtlardır.",
+    "admin_link": "Yönetici Paneli"
+  }
+}
