@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA GOLD — Ultra-Luxury Fine Jewelry & Transparent Solid Gold Maison</title>
+  <meta name="description" content="AURELIA GOLD — Place Vendôme inspired 24K, 22K, 18K and 14K solid gold jewelry with transparent gram-weight pricing, GIA/LBMA certificates, and bespoke commissioning." />
+  <meta property="og:title" content="AURELIA GOLD — Haute Joaillerie & Solid Gold" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="http://localhost:3003/" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"JewelryStore","name":"AURELIA GOLD","url":"http://localhost:3003/","priceRange":"$$$$"}
+  </script>
+</head>
+<body>
+  <!-- Reference Gold Rate Ticker (Honest Transparency Banner) -->
+  <div class="ag-rate-bar" id="goldRateBar">
+    <div class="ag-container ag-rate-inner">
+      <span id="rateTickerText">Loading reference gold rate...</span>
+      <span class="ag-rate-badge" id="rateStatusBadge">REFERENCE RATE</span>
+    </div>
+  </div>
+
+  <header class="ag-header">
+    <div class="ag-container ag-nav-inner">
+      <a href="#top" class="ag-brand">AURELIA <span>GOLD</span></a>
+      <nav class="ag-nav" id="agNav">
+        <a href="#collections">Collections</a>
+        <a href="#craftsmanship">Craftsmanship</a>
+        <a href="#bespoke">Bespoke</a>
+        <a href="#appointments">Appointments</a>
+        <a href="#care">Care & Assay</a>
+      </nav>
+      <div class="ag-actions">
+        <button class="ag-ghost" id="btnReduceMotion" title="Toggle Reduced Motion">Motion: On</button>
+        <button class="ag-ghost" id="btnTrackOrder">Track</button>
+        <button class="ag-ghost" id="btnSaved">Saved (<span id="savedCount">0</span>)</button>
+        <button class="ag-ghost" id="btnCompare">Compare (<span id="cmpCount">0</span>)</button>
+        <button class="ag-ghost" id="btnAuth">Client</button>
+        <button class="ag-gold-outline hidden" id="btnAdmin">Gold Console</button>
+        <button class="ag-gold-btn" id="btnVault">Vault (<span id="vaultCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Luxury Hero (3 Ultra-Luxury Concepts Switcher) -->
+    <section class="ag-hero ag-concept-0" id="agHero">
+      <div class="ag-hero-media" style="background-image:url('/images/jewelry_01.webp');"></div>
+      <div class="ag-hero-vignette"></div>
+      <div class="ag-container ag-hero-content">
+        <p class="ag-eyebrow">PLACE VENDÔME · GENEVA · DUBAI</p>
+        <h1>Timeless Gold.<br/><em>Transparent Provenance.</em></h1>
+        <p class="ag-hero-sub">Hand-forged 24K, 22K, and 18K solid gold creations priced transparently by exact gram weight, purity, craftsmanship, and GIA/LBMA certification.</p>
+        <div class="ag-hero-ctas">
+          <a href="#collections" class="ag-gold-btn ag-lg">Explore Collection</a>
+          <a href="#bespoke" class="ag-gold-outline ag-lg">Commission Bespoke</a>
+        </div>
+        <div class="ag-concept-bar" role="group" aria-label="Luxury Visual Concept Switcher">
+          <span>Concept:</span>
+          <button class="con-btn active" data-con="0">01 Obsidian Vault</button>
+          <button class="con-btn" data-con="1">02 Ivory Travertine</button>
+          <button class="con-btn" data-con="2">03 Goldsmith Macro</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Karat Reference Strip -->
+    <section class="ag-karat-strip">
+      <div class="ag-container ag-karat-grid" id="karatRatesGrid"></div>
+    </section>
+
+    <!-- Jewelry Catalog & Technical Filters -->
+    <section class="ag-section" id="collections">
+      <div class="ag-container">
+        <div class="ag-sec-head">
+          <div>
+            <p class="ag-eyebrow">FINE JEWELRY & SOLID GOLD</p>
+            <h2>The Maison Vault</h2>
+          </div>
+          <div class="ag-col-tabs" id="collectionTabs"></div>
+        </div>
+
+        <div class="ag-filter-bar">
+          <input type="search" id="gSearch" placeholder="Search ring, 24K, GIA, sapphire..." />
+          <select id="gKarat">
+            <option value="">All Karats</option>
+            <option value="24">24K (999.9)</option>
+            <option value="22">22K (916)</option>
+            <option value="18">18K (750)</option>
+            <option value="14">14K (585)</option>
+          </select>
+          <select id="gType">
+            <option value="all">All Gold Types</option>
+            <option value="Yellow Gold">Yellow Gold</option>
+            <option value="White Gold">White Gold</option>
+            <option value="Rose Gold">Rose Gold</option>
+          </select>
+          <select id="gStone">
+            <option value="all">All Gemstones</option>
+            <option value="None">Pure Gold (No Stone)</option>
+            <option value="Diamond">Diamond</option>
+            <option value="Sapphire">Sapphire</option>
+            <option value="Pearl">Pearl</option>
+            <option value="Onyx">Onyx</option>
+          </select>
+          <select id="gSort">
+            <option value="featured">Featured Creations</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="weight_desc">Weight: Heaviest First</option>
+          </select>
+          <label class="ag-check"><input type="checkbox" id="gGift" /> Gift Collection</label>
+        </div>
+
+        <div class="ag-grid" id="jewelryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship & Brand Heritage (Ivory Contrast Band) -->
+    <section class="ag-section ag-ivory-band" id="craftsmanship">
+      <div class="ag-container ag-craft-grid">
+        <div>
+          <p class="ag-eyebrow-dark">SAVOIR-FAIRE & HERITAGE</p>
+          <h2>From LBMA Ingot to Hand-Burnished Heirloom</h2>
+          <p style="margin-bottom:1rem;color:#444;">Every AURELIA GOLD creation is cast from traceable LBMA Good Delivery gold, hand-engraved by master goldsmiths, laser-hallmarked for purity, and accompanied by a line-by-line valuation ledger.</p>
+          <div class="ag-steps-list">
+            <div><strong>01 · Smelting & Alloy</strong><span>Precision 999.9 / 916 / 750 purity verification.</span></div>
+            <div><strong>02 · Hand Forging</strong><span>Lost-wax casting and Italian Rigato silk engraving.</span></div>
+            <div><strong>03 · Gem Setting</strong><span>Microscope-set GIA & IGI certified natural stones.</span></div>
+            <div><strong>04 · Independent Assay</strong><span>Laser hallmarking & numbered Certificate of Authenticity.</span></div>
+          </div>
+        </div>
+        <div class="ag-craft-media">
+          <img src="/images/jewelry_08.webp" alt="Goldsmith craftsmanship macro detail" loading="lazy" />
+        </div>
+      </div>
+    
+      <div class="ag-container ag-macro-strip" aria-label="High Jewelry Macro Archive">
+        <figure><img src="/images/jewelry_13.webp" alt="22K Gold Solitaire Macro" loading="lazy"><figcaption>22K Hand-Burnished</figcaption></figure>
+        <figure><img src="/images/jewelry_14.webp" alt="Diamond Pavé Setting" loading="lazy"><figcaption>Micro-Pavé Setting</figcaption></figure>
+        <figure><img src="/images/jewelry_15.webp" alt="Italian Rigato Gold Cuff" loading="lazy"><figcaption>Rigato Silk Cuff</figcaption></figure>
+        <figure><img src="/images/jewelry_16.webp" alt="Emerald & 18K Gold Pendant" loading="lazy"><figcaption>Colombian Emerald</figcaption></figure>
+        <figure><img src="/images/jewelry_17.webp" alt="Hallmarked Gold Bullion" loading="lazy"><figcaption>999.9 LBMA Bullion</figcaption></figure>
+        <figure><img src="/images/jewelry_18.webp" alt="Place Vendôme Salon Detail" loading="lazy"><figcaption>Private Atelier</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Bespoke Custom Jewelry Request & Private Appointment -->
+    <section class="ag-section" id="bespoke">
+      <div class="ag-container ag-dual-forms">
+        <form class="ag-form-card" id="bespokeForm" enctype="multipart/form-data">
+          <p class="ag-eyebrow">ATELIER COMMISSIONING</p>
+          <h3>Custom Jewelry Request</h3>
+          <p style="font-size:0.84rem;color:var(--ag-silver);margin-bottom:0.5rem;">Share your vision and optionally attach a reference sketch or photograph (JPG/PNG/WEBP/PDF, max 5MB).</p>
+          <div class="ag-row2">
+            <label>Client Name *<input type="text" name="client_name" required /></label>
+            <label>Email *<input type="email" name="client_email" required /></label>
+          </div>
+          <div class="ag-row2">
+            <label>Piece Type
+              <select name="jewelry_type"><option>Engagement Ring</option><option>Gold Necklace</option><option>Signet Ring</option><option>Bangle / Cuff</option><option>Earrings</option></select>
+            </label>
+            <label>Preferred Karat
+              <select name="preferred_karat"><option value="24">24K Pure Gold</option><option value="22">22K Gold</option><option value="18" selected>18K Gold</option><option value="14">14K Gold</option></select>
+            </label>
+          </div>
+          <div class="ag-row2">
+            <label>Gold Tone
+              <select name="gold_type"><option>Yellow Gold</option><option>White Gold</option><option>Rose Gold</option></select>
+            </label>
+            <label>Target Budget<input type="text" name="target_budget" placeholder="e.g. $4,000 – $8,000" /></label>
+          </div>
+          <label>Design Brief *<textarea name="description" rows="3" minlength="10" required placeholder="Describe silhouette, gemstone, engraving, or weight preference..."></textarea></label>
+          <label>Reference Image (Optional)<input type="file" name="reference_image" accept=".jpg,.jpeg,.png,.webp,.pdf" /></label>
+          <button type="submit" class="ag-gold-btn ag-full">Submit Bespoke Inquiry</button>
+          <div id="bespokeMsg" class="ag-msg"></div>
+        </form>
+
+        <form class="ag-form-card" id="appointmentForm">
+          <p class="ag-eyebrow" id="appointments">PRIVATE SALON</p>
+          <h3>Book Boutique Appointment</h3>
+          <p style="font-size:0.84rem;color:var(--ag-silver);margin-bottom:0.5rem;">Schedule a private in-boutique viewing or live video consultation with a senior gemologist.</p>
+          <div class="ag-row2">
+            <label>Client Name *<input type="text" name="client_name" required /></label>
+            <label>Email *<input type="email" name="client_email" required /></label>
+          </div>
+          <div class="ag-row2">
+            <label>Format
+              <select name="appointment_type"><option value="IN_BOUTIQUE">In-Boutique Salon</option><option value="VIRTUAL_CONCIERGE">Virtual Concierge Video</option></select>
+            </label>
+            <label>Salon
+              <select name="boutique_location"><option>Place Vendôme, Paris</option><option>Rue du Rhône, Geneva</option><option>DIFC Gate Village, Dubai</option></select>
+            </label>
+          </div>
+          <div class="ag-row2">
+            <label>Date *<input type="date" name="appointment_date" required /></label>
+            <label>Time *<select name="appointment_time"><option>10:30</option><option>13:00</option><option>15:30</option><option>17:30</option></select></label>
+          </div>
+          <label>Notes<input type="text" name="notes" placeholder="Pieces of interest or sizing needs" /></label>
+          <button type="submit" class="ag-gold-outline ag-full">Confirm Appointment</button>
+          <div id="apptMsg" class="ag-msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Jewelry Care & Certificate Verification -->
+    <section class="ag-section ag-ivory-band" id="care">
+      <div class="ag-container ag-care-grid">
+        <div>
+          <p class="ag-eyebrow-dark">JEWELRY CARE GUIDE</p>
+          <h3>Preserving Pure Gold</h3>
+          <p style="font-size:0.88rem;color:#444;">24K pure gold is naturally malleable and develops a warm satin patina over decades. Store pieces individually in velvet-lined pouches, avoid chlorine/abrasives, and enjoy complimentary annual ultrasonic servicing at any AURELIA salon.</p>
+        </div>
+        <div>
+          <p class="ag-eyebrow-dark">CERTIFICATION & ASSAY</p>
+          <h3>Hallmark & Gemological Guarantee</h3>
+          <p style="font-size:0.88rem;color:#444;">Every creation ships with an individual assay hallmark (`999.9`, `916`, `750`, `585`), GIA/IGI diamond dossier where applicable, insured armored delivery, and a 14-day unworn vault return guarantee.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ag-footer">
+    <div class="ag-container ag-footer-inner">
+      <div><div class="ag-brand">AURELIA <span>GOLD</span></div><p style="font-size:0.8rem;color:var(--ag-silver);margin-top:0.5rem;">Ultra-luxury fine gold & transparent valuation maison.</p></div>
+      <div style="font-size:0.78rem;color:var(--ag-silver);">Admin Console: admin@aureliagold.com / AureliaAdmin!2026<br/>© 2026 AURELIA GOLD · <a href="/sitemap.xml" style="color:var(--ag-champagne);">Sitemap</a></div>
+    </div>
+  </footer>
+
+  <!-- Jewelry Detail Modal (Macro Zoom + Transparent Gold Price Breakdown) -->
+  <div class="ag-modal hidden" id="pieceModal" role="dialog" aria-modal="true">
+    <div class="ag-modal-box ag-lg-box">
+      <button class="ag-close" data-close="pieceModal">×</button>
+      <div id="pieceBody"></div>
+    </div>
+  </div>
+
+  <!-- Vault Bag & Insured Checkout Drawer -->
+  <aside class="ag-drawer hidden" id="vaultDrawer">
+    <div class="ag-drawer-hd"><h3>Acquisition Vault</h3><button class="ag-close" data-close="vaultDrawer">×</button></div>
+    <div class="ag-drawer-body" id="vaultItems"></div>
+    <div class="ag-drawer-ft">
+      <div id="vaultTotals" style="font-size:0.86rem;"></div>
+      <form id="agCheckoutForm" class="ag-stack">
+        <input type="text" name="customer_name" placeholder="Full Legal Name *" required />
+        <input type="email" name="customer_email" placeholder="Email *" required />
+        <input type="text" name="shipping_address" placeholder="Insured Delivery Address *" required />
+        <label style="font-size:0.78rem;display:flex;align-items:center;gap:0.4rem;"><input type="checkbox" name="gift_packaging" checked /> Complimentary Signature Lacquer Gift Box</label>
+        <input type="text" name="gift_message" placeholder="Optional engraved gift card note" />
+        <button type="submit" class="ag-gold-btn ag-full">Complete Insured Acquisition</button>
+      </form>
+      <div id="agCheckoutMsg" class="ag-msg"></div>
+    </div>
+  </aside>
+
+  <!-- Compare Modal -->
+  <div class="ag-modal hidden" id="cmpModal" role="dialog" aria-modal="true">
+    <div class="ag-modal-box ag-lg-box"><button class="ag-close" data-close="cmpModal">×</button><h3>Technical Piece Comparison</h3><div id="cmpBody" style="margin-top:1rem;"></div></div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="ag-modal hidden" id="authModal" role="dialog" aria-modal="true">
+    <div class="ag-modal-box ag-sm-box">
+      <button class="ag-close" data-close="authModal">×</button>
+      <h3>Maison Client Access</h3>
+      <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+        <button type="button" class="ag-gold-btn" id="agTabLogin" style="flex:1;">Sign In</button>
+        <button type="button" class="ag-ghost" id="agTabReg" style="flex:1;">Register</button>
+      </div>
+      <form id="agLoginForm" class="ag-stack" style="margin-top:1rem;">
+        <input type="email" name="email" value="admin@aureliagold.com" required />
+        <input type="password" name="password" value="AureliaAdmin!2026" required />
+        <button type="submit" class="ag-gold-btn ag-full">Sign In</button>
+      </form>
+      <form id="agRegisterForm" class="ag-stack hidden" style="margin-top:1rem;">
+        <input type="text" name="full_name" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email Address" required />
+        <input type="password" name="password" placeholder="Password (8+ chars)" minlength="8" required />
+        <button type="submit" class="ag-gold-btn ag-full">Create Private Account</button>
+      </form>
+      <div id="agAuthMsg" class="ag-msg"></div>
+    </div>
+  </div>
+
+  <!-- Admin Gold Rate & Maison Console -->
+  <div class="ag-modal hidden" id="adminModal" role="dialog" aria-modal="true">
+    <div class="ag-modal-box ag-xl-box">
+      <button class="ag-close" data-close="adminModal">×</button>
+      <h2>AURELIA GOLD — Reference Rate & Executive Console</h2>
+      <form id="rateUpdateForm" class="ag-rate-admin-form">
+        <label>24K Rate ($/g)<input type="number" step="0.01" name="rate_24k_per_gram" value="90.00" required /></label>
+        <label>Seller Margin (%)<input type="number" step="0.1" name="seller_margin_percent" value="7.0" required /></label>
+        <label>Tax (%)<input type="number" step="0.1" name="tax_percent" value="9.0" required /></label>
+        <label>Source<select name="source"><option value="MANUAL_ADMIN">MANUAL_ADMIN</option><option value="API_FEED">API_FEED</option></select></label>
+        <button type="submit" class="ag-gold-btn">Update Gold Rate</button>
+      </form>
+      <div id="rateUpdMsg" class="ag-msg"></div>
+      <div id="agAdminBody" style="margin-top:1.25rem;">Loading...</div>
+    </div>
+  </div>
+
+  
+  <!-- Order Tracking Modal -->
+  <div class="ag-modal hidden" id="trackModal" role="dialog" aria-modal="true" aria-label="Track Insured Order">
+    <div class="ag-modal-box ag-sm-box">
+      <button class="ag-close" data-close="trackModal">×</button>
+      <h3>Track Insured Delivery</h3>
+      <p style="font-size:0.82rem;color:#666;margin:0.4rem 0 1rem;">Enter your AURELIA GOLD reference number (e.g., AG-XXXXXX).</p>
+      <form id="agTrackForm" class="ag-stack">
+        <input type="text" name="order_number" placeholder="AG-..." required />
+        <button type="submit" class="ag-gold-btn ag-full">Locate Shipment</button>
+      </form>
+      <div id="agTrackResult" class="ag-msg" style="margin-top:0.85rem;"></div>
+    </div>
+  </div>
+
+  <!-- Saved Pieces / Personal Vault Wishlist Modal -->
+  <div class="ag-modal hidden" id="savedModal" role="dialog" aria-modal="true" aria-label="Saved Creations">
+    <div class="ag-modal-box ag-md-box">
+      <button class="ag-close" data-close="savedModal">×</button>
+      <h3>Saved Creations</h3>
+      <p style="font-size:0.82rem;color:#666;margin:0.35rem 0 1rem;">Curated pieces saved for your private viewing or consultation.</p>
+      <div id="agSavedBody">No saved pieces yet.</div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Quick-Vault Bar -->
+  <div class="ag-mobile-bar" id="agMobileBar" aria-label="Quick Vault Bar">
+    <div>
+      <strong id="agMobCount">Vault (0)</strong>
+      <span id="agMobSub">Insured Checkout</span>
+    </div>
+    <button class="ag-gold-btn" id="btnAgMobVault">Open Vault</button>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
