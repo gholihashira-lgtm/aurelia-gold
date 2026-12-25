@@ -44,7 +44,7 @@
       liveCatalog: 'کاتالوگ فعال ۱۰٬۰۰۰ محصولی',
       metrics: [
         { num: '۱۰٬۰۰۰+', lbl: 'محصول یکتا و دسته‌بندی‌شده' },
-        { num: '۵۴+', lbl: 'گالری عکاسی اختصاصی WebP' },
+        { num: '۵۴+', lbl: 'گالری عکاسی اختصاصی' },
         { num: '۲۴/۷', lbl: 'پشتیبانی و سفارش آنلاین' },
         { num: '۱۰۰٪', lbl: 'ضمانت اصالت و کیفیت' },
       ],
@@ -177,38 +177,38 @@
   const RICH_JOURNAL = {
     coffee: {
       fa: [
-        { img: './images/coffee_03_desktop.webp', tag: 'خاستگاه و رُست', title: 'از مزارع ارتفاعات اتیوپی و پاناما تا فنجان اسپرسو شما', text: 'تمامی ۱۰٬۰۰۰ آیتم و میکرولات نوآر با ردیابی مستقیم مزرعه، رُست هفتگی در بچ‌های کوچک و پروفایل طعمی دقیق دسته‌بندی شده‌اند.' },
-        { img: './images/coffee_12_desktop.webp', tag: 'راهنمای دم‌آوری', title: 'تفاوت عصاره‌گیری V60، کمکس و کلد برو نیترو در طعم نهایی', text: 'برای هر دانه تک‌خاستگاه، دمای آب، درجه آسیاب و نسبت دم‌آوری اختصاصی توسط باریستاهای ارشد ما تنظیم شده است.' },
-        { img: './images/coffee_24_desktop.webp', tag: 'تجربه کافه', title: 'شیرینی‌های دست‌ساز روزانه و ترکیب‌های فصلی زعفران و پسته', text: 'در کنار منوی کامل قهوه تخصصی، کروسان‌های کره‌ای، بریوش زعفران و تجهیزات حرفه‌ای باریستا با ارسال فوری ارائه می‌شوند.' },
+        { img: './images/coffee_03.webp', tag: 'خاستگاه و رُست', title: 'از مزارع ارتفاعات اتیوپی و پاناما تا فنجان اسپرسو شما', text: 'تمامی ۱۰٬۰۰۰ آیتم و میکرولات نوآر با ردیابی مستقیم مزرعه، رُست هفتگی در بچ‌های کوچک و پروفایل طعمی دقیق دسته‌بندی شده‌اند.' },
+        { img: './images/coffee_12.webp', tag: 'راهنمای دم‌آوری', title: 'تفاوت عصاره‌گیری V60، کمکس و کلد برو نیترو در طعم نهایی', text: 'برای هر دانه تک‌خاستگاه، دمای آب، درجه آسیاب و نسبت دم‌آوری اختصاصی توسط باریستاهای ارشد ما تنظیم شده است.' },
+        { img: './images/coffee_24.webp', tag: 'تجربه کافه', title: 'شیرینی‌های دست‌ساز روزانه و ترکیب‌های فصلی زعفران و پسته', text: 'در کنار منوی کامل قهوه تخصصی، کروسان‌های کره‌ای، بریوش زعفران و تجهیزات حرفه‌ای باریستا با ارسال فوری ارائه می‌شوند.' },
       ],
       en: [
-        { img: './images/coffee_03_desktop.webp', tag: 'Direct Trade', title: 'From Highland Micro-Lots in Ethiopia & Panama to Your Cup', text: 'Every one of our 10,000 curated coffee lots and drinks is roasted in small batches with full farm-level traceability.' },
-        { img: './images/coffee_12_desktop.webp', tag: 'Brew Guide', title: 'Mastering V60 Pour-Over, Chemex & Slow-Drip Nitro Extraction', text: 'Our head roasters calibrate grind size, water temperature, and extraction curves for every single-origin harvest.' },
-        { img: './images/coffee_24_desktop.webp', tag: 'Cafe Craft', title: 'Artisanal Morning Pastries & Precision Barista Equipment', text: 'Pair your espresso with daily laminated croissants, saffron pistachio brioche, and precision brewing gear.' },
+        { img: './images/coffee_03.webp', tag: 'Direct Trade', title: 'From Highland Micro-Lots in Ethiopia & Panama to Your Cup', text: 'Every one of our 10,000 curated coffee lots and drinks is roasted in small batches with full farm-level traceability.' },
+        { img: './images/coffee_12.webp', tag: 'Brew Guide', title: 'Mastering V60 Pour-Over, Chemex & Slow-Drip Nitro Extraction', text: 'Our head roasters calibrate grind size, water temperature, and extraction curves for every single-origin harvest.' },
+        { img: './images/coffee_24.webp', tag: 'Cafe Craft', title: 'Artisanal Morning Pastries & Precision Barista Equipment', text: 'Pair your espresso with daily laminated croissants, saffron pistachio brioche, and precision brewing gear.' },
       ],
     },
     fashion: {
       fa: [
-        { img: './images/fashion_04_desktop.webp', tag: 'الگوسازی معماری', title: 'مینیمالیسم ساختاریافته: راز ماندگاری پالتوها و کت‌های آتلیه ۰۹', text: 'کلکسیون ۱۰٬۰۰۰ آیتمی آتلیه ۰۹ با تمرکز بر خطوط تمیز، سرشانه‌های دقیق و پارچه‌های کشمیر ایتالیایی و پشم مرینوس طراحی شده است.' },
-        { img: './images/fashion_18_desktop.webp', tag: 'پارچه‌شناسی', title: 'از جین سلوج ژاپنی تا ابریشم توت خالص در کالکشن ۲۰۲۶', text: 'هر محصول دارای جدول سایزبندی دقیق، موجودی تفکیک‌شده بر اساس رنگ و سایز و دستورالعمل نگهداری اختصاصی است.' },
-        { img: './images/fashion_31_desktop.webp', tag: 'استایلینگ', title: 'چگونه یک کمد لباس کپسولی چهارفصل و لوکس بسازیم؟', text: 'با فیلترهای هوشمند رنگ، جنس پارچه و کالکشن، در چند ثانیه استایل هماهنگ خود را از میان هزاران قطعه انتخاب کنید.' },
+        { img: './images/fashion_04.webp', tag: 'الگوسازی معماری', title: 'مینیمالیسم ساختاریافته: راز ماندگاری پالتوها و کت‌های آتلیه ۰۹', text: 'کلکسیون ۱۰٬۰۰۰ آیتمی آتلیه ۰۹ با تمرکز بر خطوط تمیز، سرشانه‌های دقیق و پارچه‌های کشمیر ایتالیایی و پشم مرینوس طراحی شده است.' },
+        { img: './images/fashion_18.webp', tag: 'پارچه‌شناسی', title: 'از جین سلوج ژاپنی تا ابریشم توت خالص در کالکشن ۲۰۲۶', text: 'هر محصول دارای جدول سایزبندی دقیق، موجودی تفکیک‌شده بر اساس رنگ و سایز و دستورالعمل نگهداری اختصاصی است.' },
+        { img: './images/fashion_31.webp', tag: 'استایلینگ', title: 'چگونه یک کمد لباس کپسولی چهارفصل و لوکس بسازیم؟', text: 'با فیلترهای هوشمند رنگ، جنس پارچه و کالکشن، در چند ثانیه استایل هماهنگ خود را از میان هزاران قطعه انتخاب کنید.' },
       ],
       en: [
-        { img: './images/fashion_04_desktop.webp', tag: 'Architecture', title: 'Structured Minimalism: Inside the ATELIER 09 Tailoring Studio', text: 'Our 10,000-piece archive celebrates clean silhouettes, Italian cashmere, and precision tailoring built to last decades.' },
-        { img: './images/fashion_18_desktop.webp', tag: 'Materials', title: 'Japanese Selvedge Denim & Pure Mulberry Silk Editions', text: 'Each garment features variant-level size and color inventory, care instructions, and verified fabric provenance.' },
-        { img: './images/fashion_31_desktop.webp', tag: 'Wardrobe', title: 'Building a Timeless Four-Season Capsule Collection', text: 'Filter instantaneously across 10,000 silhouettes by fabric, colorway, size, and seasonal runway capsule.' },
+        { img: './images/fashion_04.webp', tag: 'Architecture', title: 'Structured Minimalism: Inside the ATELIER 09 Tailoring Studio', text: 'Our 10,000-piece archive celebrates clean silhouettes, Italian cashmere, and precision tailoring built to last decades.' },
+        { img: './images/fashion_18.webp', tag: 'Materials', title: 'Japanese Selvedge Denim & Pure Mulberry Silk Editions', text: 'Each garment features variant-level size and color inventory, care instructions, and verified fabric provenance.' },
+        { img: './images/fashion_31.webp', tag: 'Wardrobe', title: 'Building a Timeless Four-Season Capsule Collection', text: 'Filter instantaneously across 10,000 silhouettes by fabric, colorway, size, and seasonal runway capsule.' },
       ],
     },
     jewelry: {
       fa: [
-        { img: './images/jewelry_05_desktop.webp', tag: 'شفافیت قیمت طلا', title: 'محاسبه زنده قیمت هر ۱۰٬۰۰۰ جواهر بر اساس نرخ لحظه‌ای طلا', text: 'در اورلیا گلد هیچ قیمت پنهانی وجود ندارد: وزن دقیق گرم، عیار ۱۴ تا ۲۴، اجرت ساخت و ارزش نگین به‌صورت شفاف نمایش داده می‌شود.' },
-        { img: './images/jewelry_19_desktop.webp', tag: 'سنگ‌های قیمتی', title: 'الماس VVS1، زمرد کلمبیا، یاقوت برمه و فیروزه نیشابور با شناسنامه', text: 'تمامی قطعات جواهر همراه با کد شناسنامه اختصاصی (AG-CERT) و ضمانت مادام‌العمر عیار و اصالت تحویل داده می‌شوند.' },
-        { img: './images/jewelry_36_desktop.webp', tag: 'ساخت سفارشی', title: 'طراحی اختصاصی حلقه نامزدی و سرویس‌های عروس در کارگاه اورلیا', text: 'علاوه بر ۱۰٬۰۰۰ طرح آماده، می‌توانید طرح دلخواه خود را ثبت کرده یا وقت مشاوره حضوری در بوتیک رزرو کنید.' },
+        { img: './images/jewelry_05.webp', tag: 'شفافیت قیمت طلا', title: 'محاسبه زنده قیمت هر ۱۰٬۰۰۰ جواهر بر اساس نرخ لحظه‌ای طلا', text: 'در اورلیا گلد هیچ قیمت پنهانی وجود ندارد: وزن دقیق گرم، عیار ۱۴ تا ۲۴، اجرت ساخت و ارزش نگین به‌صورت شفاف نمایش داده می‌شود.' },
+        { img: './images/jewelry_19.webp', tag: 'سنگ‌های قیمتی', title: 'الماس پاک‌تراش درجه یک، زمرد کلمبیا، یاقوت برمه و فیروزه نیشابور با شناسنامه', text: 'تمامی قطعات جواهر همراه با کد شناسنامه اختصاصی (گواهی اصالت) و ضمانت مادام‌العمر عیار و اصالت تحویل داده می‌شوند.' },
+        { img: './images/jewelry_36.webp', tag: 'ساخت سفارشی', title: 'طراحی اختصاصی حلقه نامزدی و سرویس‌های عروس در کارگاه اورلیا', text: 'علاوه بر ۱۰٬۰۰۰ طرح آماده، می‌توانید طرح دلخواه خود را ثبت کرده یا وقت مشاوره حضوری در بوتیک رزرو کنید.' },
       ],
       en: [
-        { img: './images/jewelry_05_desktop.webp', tag: 'Live Pricing', title: 'Real-Time Spot Gold Valuation Across All 10,000 Pieces', text: 'Every piece displays transparent gram weight, 14K–24K purity multiplier, making charge, and certified gemstone valuation.' },
-        { img: './images/jewelry_19_desktop.webp', tag: 'Gemology', title: 'VVS1 Diamonds, Colombian Emeralds & Nishapur Turquoise', text: 'Every creation is hallmarked and delivered with an individual AG-CERT certificate and lifetime craftsmanship warranty.' },
-        { img: './images/jewelry_36_desktop.webp', tag: 'Bespoke Vault', title: 'Commissioning Custom Engagement Rings & Bridal Suites', text: 'Alongside our 10,000-piece vault, submit bespoke design briefs or schedule a private boutique consultation.' },
+        { img: './images/jewelry_05.webp', tag: 'Live Pricing', title: 'Real-Time Spot Gold Valuation Across All 10,000 Pieces', text: 'Every piece displays transparent gram weight, 14K–24K purity multiplier, making charge, and certified gemstone valuation.' },
+        { img: './images/jewelry_19.webp', tag: 'Gemology', title: 'VVS1 Diamonds, Colombian Emeralds & Nishapur Turquoise', text: 'Every creation is hallmarked and delivered with an individual AG-CERT certificate and lifetime craftsmanship warranty.' },
+        { img: './images/jewelry_36.webp', tag: 'Bespoke Vault', title: 'Commissioning Custom Engagement Rings & Bridal Suites', text: 'Alongside our 10,000-piece vault, submit bespoke design briefs or schedule a private boutique consultation.' },
       ],
     },
   };
@@ -245,8 +245,8 @@
     jewelry: {
       fa: [
         ['قیمت ۱۰٬۰۰۰ قطعه طلا چگونه محاسبه می‌شود؟', 'قیمت هر قطعه به‌صورت لحظه‌ای از حاصل‌ضرب وزن گرم در نرخ روز عیار مربوطه (۱۴، ۱۸، ۲۲ یا ۲۴) به‌علاوه اجرت ساخت و ارزش نگین محاسبه می‌شود.'],
-        ['آیا تمامی جواهرات دارای شناسنامه اصالت هستند؟', 'بله؛ هر قطعه دارای کد گواهی یکتا (مانند AG-CERT-00013) و ضمانت مادام‌العمر عیار است.'],
-        ['آیا می‌توانم سفارش ساخت جواهر اختصاصی ثبت کنم؟', 'بله؛ از بخش سفارش اختصاصی (Bespoke) مشخصات طرح دلخواه خود را ارسال کنید یا وقت مشاوره حضوری بگیرید.'],
+        ['آیا تمامی جواهرات دارای شناسنامه اصالت هستند؟', 'بله؛ هر قطعه دارای کد گواهی یکتا (با شماره ثبت اختصاصی) و ضمانت مادام‌العمر عیار است.'],
+        ['آیا می‌توانم سفارش ساخت جواهر اختصاصی ثبت کنم؟', 'بله؛ از بخش سفارش اختصاصی (سفارش اختصاصی) مشخصات طرح دلخواه خود را ارسال کنید یا وقت مشاوره حضوری بگیرید.'],
         ['ارسال جواهرات چگونه بیمه می‌شود؟', 'تمامی سفارش‌ها با پیک امنیتی و بیمه کامل ۱۰۰٪ ارزش کالا به همراه بسته‌بندی خزانه ارسال می‌شوند.'],
       ],
       en: [

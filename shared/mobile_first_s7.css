@@ -546,3 +546,30 @@ html[data-site="jewelry"] #jewelryGrid img { aspect-ratio: 1 / 1; object-fit: co
     gap: 4px !important;
   }
 }
+
+
+/* === SESSION 8 ADDENDUM: IMAGE & CARD INTEGRITY === */
+#productGrid img, #catalogGrid img, #jewelryGrid img,
+.product-card img, .p-card img, .item-card img, .j-card img, .f-card img {
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  min-height: 140px !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  background: rgba(128, 128, 128, 0.12) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+[data-site="fashion"] #catalogGrid img {
+  aspect-ratio: 3 / 4 !important;
+}
+[data-site="jewelry"] #jewelryGrid img {
+  aspect-ratio: 1 / 1 !important;
+}
+@media (max-width: 640px) {
+  #productGrid img, #catalogGrid img, #jewelryGrid img {
+    min-height: 120px !important;
+  }
+}

@@ -48,7 +48,7 @@
     lang: urlParams.get('lang') || localStorage.getItem('s8_lang') || localStorage.getItem('s7_lang') || localStorage.getItem('uwp_lang') || 'fa',
     country: (urlParams.get('country') || localStorage.getItem('s8_country') || localStorage.getItem('s7_country') || '').toUpperCase(),
     currency: (urlParams.get('currency') || localStorage.getItem('s8_currency') || localStorage.getItem('s7_currency') || '').toUpperCase(),
-    rates: { USD: 1, EUR: 0.9365, GBP: 0.7842, TRY: 35.2, SAR: 3.75, AED: 3.6725, IRR: 700000 },
+    rates: { USD: 1, EUR: 0.9365, GBP: 0.7842, TRY: 35.2, SAR: 3.75, AED: 3.6725, IRR: 1987441.38 },
     rateSource: 'pending',
     rateTimestamp: '',
     isFallback: true,
@@ -273,7 +273,231 @@
     'Shipping': 'هزینه ارسال',
     'Discount': 'تخفیف',
     'Tax': 'مالیات',
+        'Sign In': 'ورود',
+    'Client': 'حساب مشتری',
+    'Limited Lot': 'برداشت محدود',
+    'Signature': 'امضای کافه',
+    'LIVE API RATE': 'نرخ زنده بازار',
+    'Dark chocolate, bergamot, toasted hazelnut': 'شکلات تلخ، برگاموت و فندق برشته',
+    'Jasmine blossom, blood orange, raw honey': 'شکوفه یاس، پرتقال خونی و عسل طبیعی',
+    'Blackcurrant, silky caramel, cocoa nibs': 'انگور فرنگی سیاه، کارامل نرم و دانه کاکائو',
+    'Roasted pistachio, cardamom, brown sugar': 'پسته برشته، هل و شکر قهوه‌ای',
+    'Wild blueberry, vanilla bean, velvet finish': 'بلوبری وحشی، دانه وانیل و طعم پایانی مخملی',
+    'Toffee, red plum, sweet almond, crisp acidity': 'تافی، آلو قرمز، بادام شیرین و اسیدیته متعادل',
     'Free': 'رایگان',
+    // Brand Names (Persian mode must localize brand names too)
+    'NOIRÉ': 'نوآر',
+    'COFFEE': 'قهوه',
+    'NOIRÉ COFFEE': 'قهوه نوآر',
+    'ATELIER 09': 'آتلیه ۰۹',
+    'ATELIER': 'آتلیه',
+    'AURELIA': 'اورلیا',
+    'GOLD': 'طلا',
+    'AURELIA GOLD': 'طلای اورلیا',
+    // Coffee Hero, Concepts, Metrics, Tabs, Gallery, Reviews, Forms, Footer
+    'Hero Concept:': 'طرح صفحه:',
+    'Concept:': 'طرح نمایش:',
+    'V1 Split': 'طرح ۱ دوتایی',
+    'V2 Parallax ★': 'طرح ۲ پارالاکس ★',
+    'V3 Manifesto': 'طرح ۳ مانیفست',
+    'V4 Spotlight': 'طرح ۴ کانونی',
+    'V5 Framed': 'طرح ۵ قاب‌دار',
+    '13 of 1,000+': '۱۳ از ۱٬۰۰۰+',
+    'Micro-lots selected annually': 'میکرولات منتخب سالانه',
+    '72-Hour': '۷۲ ساعته',
+    'Normandy butter lamination': 'تخمیر و لایه‌گذاری کره نرماندی',
+    'Direct Trade': 'تجارت مستقیم',
+    '100% farm-gate transparency': '۱۰۰٪ شفافیت مستقیم از مزرعه',
+    'SoHo Flagship Live Time': 'ساعت زنده شعبه مرکزی',
+    'CURATED MENU & ONLINE ORDERING': 'منوی تخصصی و سفارش آنلاین',
+    'Signature Espresso & Patisserie': 'اسپرسوهای تخصصی و شیرینی‌سرا',
+    'Takeaway': 'بیرون‌بر',
+    'Dine In': 'سرو در کافه',
+    'Delivery': 'ارسال پیک',
+    'All Items': 'همه محصولات',
+    'Espresso Bar': 'بار اسپرسو',
+    'Cold & Signature': 'نوشیدنی سرد و ویژه',
+    'Artisanal Patisserie': 'شیرینی و نان دست‌ساز',
+    'Reserve Beans': 'دانه‌های رزرو',
+    'Espresso': 'اسپرسو',
+    'Coffee': 'قهوه',
+    'Cold Coffee': 'قهوه سرد',
+    'Specialty Coffee': 'قهوه تخصصی',
+    'Tea & Herbal': 'چای و دمنوش',
+    'Matcha': 'ماچا',
+    'Smoothies': 'اسموتی',
+    'Milkshakes': 'میلک‌شیک',
+    'Hot Chocolate': 'هات چاکلت',
+    'Bakery': 'بیکری و نان',
+    'Croissants': 'کروسان',
+    'Cakes & Pastries': 'کیک و شیرینی',
+    'Cheesecake': 'چیزکیک',
+    'Cookies': 'کوکی',
+    'Desserts': 'دسرها',
+    'Sandwiches': 'ساندویچ',
+    'Breakfast': 'صبحانه',
+    'Seasonal Products': 'محصولات فصلی',
+    'Coffee Beans': 'دانه‌های قهوه',
+    'Coffee Equipment': 'تجهیزات دم‌آوری',
+    'Accessories': 'اکسسوری',
+    'Gift Cards': 'کارت هدیه',
+    'Hot Coffee': 'قهوه داغ',
+    'Brewed Coffee': 'قهوه دمی',
+    'Signature Blends': 'ترکیب‌های اختصاصی',
+    'RESERVE': 'رزرو ویژه',
+    'Dark Cocoa · Bergamot · Roasted Hazelnut': 'کاکائو تلخ · برگاموت · فندق برشته',
+    'Toasted Almond · Caramel · Velvety Cream': 'بادام برشته · کارامل · کرمای مخملی',
+    'Sweet Cream · Milk Chocolate · Brown Sugar': 'خامه شیرین · شکلات شیری · شکر قهوه‌ای',
+    'Molasses · Dark Fig · Crisp Cocoa': 'ملاس · انجیر سیاه · کاکائو تلخ',
+    'Black Cherry · Cacao Nib · Smooth Finish': 'گیلاس سیاه · دانه کاکائو · طعم پایانی نرم',
+    'Valrhona Dark Chocolate · Espresso · Vanilla': 'شکلات تلخ والرونا · اسپرسو · وانیل',
+    'Sweet Umami · Fresh Grass · White Chocolate': 'اومامی شیرین · برگ تازه · شکلات سفید',
+    'Cultured Butter · Honeyed Crust · Flaky Layers': 'کره طبیعی · رویه عسلی · لایه‌های ترد',
+    'Caramelized Sugar · Madagascar Vanilla · Cultured Cream': 'شکر کاراملی · وانیل ماداگاسکار · خامه تازه',
+    'Espresso Soak · Mascarpone · Valrhona Cocoa': 'اسپرسو · پنیر ماسکارپونه · کاکائو تلخ',
+    'Jasmine Blossom · White Peach · Honey': 'شکوفه یاس · هلوی سفید · عسل',
+    'Roasted Hazelnut · Praline · Plum': 'فندق برشته · پرالین · آلو',
+    'VISUAL ARCHIVE': 'گالری تصویری',
+    'Interior, Espresso Bar & Viennoiserie': 'فضای داخلی، بار اسپرسو و شیرینی‌سرا',
+    'Double Ristretto': 'دبل ریسترتو',
+    'Microfoam Cappuccino': 'کاپوچینو با فوم مخملی',
+    'Architectural Lounge': 'سالن معماری کافه',
+    'Uji Ceremonial Matcha': 'ماچای تشریفاتی اوجی',
+    '72h Butter Croissant': 'کروسان کره‌ای ۷۲ ساعته',
+    'House Tiramisu': 'تیرامیسو اختصاصی',
+    'Single-Origin Pour-Over': 'قهوه دمی تک‌خاستگاه',
+    'Velvet Flat White': 'فلت وایت مخملی',
+    'Micro-Lot Roasting': 'برشته‌کاری میکرولات',
+    '18h Kyoto Cold Brew': 'کلد برو ۱۸ ساعته کیوتو',
+    'Morning Viennoiserie': 'نان و شیرینی صبحانه',
+    'Brass & Travertine Bar': 'بار برنجی و تراورتن',
+    'VERIFIED GUEST IMPRESSIONS': 'دیدگاه مشتریان تاییدشده',
+    'Customer Reviews': 'نظرات مشتریان',
+    'Write a Review': 'ثبت دیدگاه جدید',
+    'Daniel Alvarez': 'دانیال آلوارز',
+    'Hana Sato': 'هانا ساتو',
+    'Marcus Sterling': 'مارکوس استرلینگ',
+    'Claire Beaumont': 'کلر بومونت',
+    'PRIVATE TASTING & LOUNGE': 'تست تخصصی و سالن کافه',
+    'Reserve Your Table': 'رزرو میز در کافه',
+    'Monday – Friday': 'دوشنبه تا جمعه',
+    'Saturday – Sunday': 'شنبه و یکشنبه',
+    'Omakase Tasting Bar': 'بار تست تخصصی قهوه',
+    'Instant Table Booking': 'رزرو آنی میز',
+    'Full Name *': 'نام و نام خانوادگی *',
+    'Email *': 'ایمیل *',
+    'Date *': 'تاریخ *',
+    'Time *': 'ساعت *',
+    'Guests *': 'تعداد نفرات *',
+    'Seating Area': 'محل نشستن',
+    'Special Requests': 'درخواست‌های ویژه',
+    'Confirm Reservation': 'تایید رزرو میز',
+    'DIRECT CONCIERGE': 'ارتباط مستقیم با ما',
+    'Contact Us': 'تماس با ما',
+    'Name *': 'نام *',
+    'Subject *': 'موضوع *',
+    'Message *': 'پیام *',
+    'Send Inquiry': 'ارسال پیام',
+    'PRIVATE DISPATCH': 'خبرنامه اختصاصی',
+    'Join the NOIRÉ Journal': 'عضویت در مجله قهوه نوآر',
+    'NOIRE10': 'کد تخفیف نوآر۱۰',
+    'for 10% off your first online order.': 'برای ۱۰٪ تخفیف در اولین سفارش آنلاین.',
+    'Modern architectural luxury coffee house & direct-trade specialty roaster.': 'خانه قهوه تخصصی با طراحی معماری مدرن و برشته‌کاری مستقیم از مزرعه.',
+    'Explore': 'کاوش',
+    'Menu & Ordering': 'منو و سفارش آنلاین',
+    'Table Reservations': 'رزرو میز',
+    'Flagship Locations': 'شعبه‌های اصلی',
+    'Legal': 'قوانین و مقررات',
+    'Privacy Policy': 'حریم خصوصی',
+    'Terms & Conditions': 'شرایط و ضوابط',
+    'Sitemap': 'نقشه سایت',
+    '© 2026 NOIRÉ COFFEE. All rights reserved.': '© ۲۰۲۶ قهوه نوآر. تمامی حقوق محفوظ است.',
+    // Fashion Store UI
+    'ATELIER10': 'آتلیه۱۰',
+    'Account': 'حساب کاربری',
+    'CHAPTER 01 · AUTUMN / WINTER 2026': 'فصل اول · کالکشن پاییز و زمستان ۲۰۲۶',
+    'Double-faced Italian virgin wool, sculptural shoulders, and quiet Parisian restraint.': 'پشم خالص دورو ایتالیایی، برش‌های معماری و ظرافت مینیمال پاریسی.',
+    'Read Journal': 'مطالعه ژورنال',
+    '01 AW26 Tailoring': '۰۱ خیاطی پاییز و زمستان',
+    '02 Raw Sand Monolith': '۰۲ کالکشن شن خام',
+    '03 Nocturne Evening': '۰۳ پوشاک شبانه',
+    'Shoes': 'کفش',
+    'Jackets & Blazers': 'کت و بلیزر',
+    'Shirts': 'پیراهن',
+    'T-Shirts & Polos': 'تیشرت و پولوشرت',
+    'Trousers': 'شلوار پارچه‌ای',
+    'Jeans': 'شلوار جین',
+    'Evening & Day Dresses': 'پیراهن مجلسی و روزمره',
+    'Seasonal Collection': 'کالکشن فصلی',
+    'Seasonal Collections': 'کالکشن‌های فصلی',
+    "Men's Clothing": 'پوشاک مردانه',
+    "Women's Clothing": 'پوشاک زنانه',
+    'Hoodies & Sweatshirts': 'هودی و دورس',
+    'Coats': 'پالتو و بارانی',
+    'Skirts': 'دامن',
+    'Sportswear': 'پوشاک ورزشی',
+    'Sneakers': 'کتانی',
+    'Boots': 'بوت و نیم‌بوت',
+    'Watches': 'ساعت',
+    'Belts': 'کمربند',
+    'Hats': 'کلاه',
+    'COMPLETE CATALOG': 'کاتالوگ کامل',
+    'Ready-to-Wear & Objects': 'پوشاک آماده و اکسسوری',
+    'Parisian contemporary fashion house. Complimentary 30-day returns and global express courier.': 'خانه مد معاصر با طراحی مینیمال، ارسال سریع و ضمانت بازگشت ۳۰ روزه.',
+    'Client Services': 'خدمات مشتریان',
+    'Size & Fit Guide': 'راهنمای سایز و اندازه',
+    'Shipping & Returns': 'ارسال و بازگشت کالا',
+    'Dev Access': 'دسترسی مدیریت',
+    'Coupons: ATELIER10 · VIP20': 'کدهای تخفیف: آتلیه۱۰ · ویژه۲۰',
+    '© 2026 ATELIER 09. Independent Editorial E-Commerce.': '© ۲۰۲۶ آتلیه ۰۹. فروشگاه تخصصی پوشاک و مد.',
+    // Jewelry Store UI
+    'REFERENCE RATE (OFFLINE/MANUAL)': 'نرخ مرجع طلا (آفلاین)',
+    'PLACE VENDÔME · GENEVA · DUBAI': 'پاریس · ژنو · دبی · تهران',
+    'Commission Bespoke': 'سفارش ساخت اختصاصی',
+    '01 Obsidian Vault': '۰۱ خزانه ابسیدین',
+    '02 Ivory Travertine': '۰۲ تراورتن عاجی',
+    '03 Goldsmith Macro': '۰۳ کلوزآپ زرگری',
+    'FINE JEWELRY & SOLID GOLD': 'جواهرات فاخر و طلای خالص',
+    'The Maison Vault': 'خزانه جواهرات اورلیا',
+    'All Vault': 'همه جواهرات',
+    'Gold Necklaces': 'گردنبند طلا',
+    'Gold Rings': 'انگشتر طلا',
+    'Earrings': 'گوشواره',
+    'Bracelets': 'دستبند',
+    'Bangles': 'النگو',
+    'Wedding Jewelry': 'جواهرات عروس',
+    'Diamond Jewelry': 'جواهرات الماس',
+    "Men's Jewelry": 'جواهرات مردانه',
+    'Luxury Collections': 'کالکشن‌های لوکس',
+    'Gold Bracelets': 'دستبند طلا',
+    'Gold Earrings': 'گوشواره طلا',
+    'Wedding Rings': 'حلقه ازدواج',
+    'Engagement Rings': 'حلقه نامزدی',
+    "Women's Jewelry": 'جواهرات زنانه',
+    'Gold Chains': 'زنجیر طلا',
+    'Pendants & Charms': 'آویز و پلاک طلا',
+    'Gifts': 'هدایا',
+    'Gold Sets': 'سرویس و نیم‌ست طلا',
+    'ATELIER COMMISSIONING': 'سفارش ساخت اختصاصی',
+    'Custom Jewelry Request': 'درخواست طراحی جواهر اختصاصی',
+    'Share your vision and optionally attach a reference sketch or photograph (JPG/PNG/WEBP/PDF, max 5MB).': 'طرح دلخواه خود را توضیح دهید و در صورت تمایل تصویر نمونه ارسال کنید (حداکثر ۵ مگابایت).',
+    'Client Name *': 'نام مشتری *',
+    'Piece Type': 'نوع جواهر',
+    'Preferred Karat': 'عیار دلخواه',
+    'Gold Tone': 'رنگ طلا',
+    'Target Budget': 'بودجه پیشنهادی',
+    'Design Brief *': 'توضیحات طراحی *',
+    'Reference Image (Optional)': 'تصویر نمونه (اختیاری)',
+    'Submit Bespoke Inquiry': 'ثبت درخواست ساخت اختصاصی',
+    'PRIVATE SALON': 'سالن مشاوره خصوصی',
+    'Book Boutique Appointment': 'رزرو وقت مشاوره حضوری',
+    'Schedule a private in-boutique viewing or live video consultation with a senior gemologist.': 'برای بازدید حضوری یا مشاوره آنلاین با کارشناس ارشد جواهرسازی وقت رزرو کنید.',
+    'Format': 'نوع مشاوره',
+    'Salon': 'شعبه / سالن',
+    'Notes': 'یادداشت',
+    'Confirm Appointment': 'تایید رزرو وقت',
+    'Ultra-luxury fine gold & transparent valuation maison.': 'گالری جواهرات طلای اصیل با قیمت‌گذاری شفاف بر اساس وزن و عیار.',
+    '© 2026 AURELIA GOLD ·': '© ۲۰۲۶ طلای اورلیا ·',
   };
 
   function translateInlineTextFa(text) {
@@ -315,8 +539,62 @@
       return state.dict.hero_coffee_sub || 'میکرولات‌های مستقیم از مزرعه با رُست هفتگی، عصاره‌گیری ۹ بار و شیرینی‌های کره‌ای تخمیر ۷۲ ساعته.';
     }
     if (/COMPLIMENTARY EXPRESS SHIPPING/i.test(out)) {
-      return state.dict.hero_fashion_announcement || 'ارسال سریع رایگان برای سفارش‌های ویژه · کد تخفیف ۱۰٪: ATELIER10';
+      return 'ارسال سریع رایگان برای سفارش‌های ویژه · کد تخفیف ۱۰٪: آتلیه۱۰';
     }
+    if (/(?:24K|۲۴ عیار)\s*Reference:/i.test(out)) {
+      const m = out.match(/(?:24K|۲۴ عیار)\s*Reference:\s*([^/]+)/i);
+      const val = m ? m[1].trim() : '';
+      return `نرخ مرجع طلای ۲۴ عیار: ${val} بر گرم (نرخ مرجع آفلاین)`;
+    }
+    if (/Solid Gold Reference/i.test(out)) {
+      return out.replace(/Solid Gold Reference/gi, 'نرخ مرجع طلای خالص');
+    }
+    if (/Hand-forged/i.test(out) && /solid gold creations/i.test(out)) {
+      return 'جواهرات دست‌ساز طلای ۲۴، ۲۲ و ۱۸ عیار با قیمت‌گذاری شفاف بر اساس وزن دقیق گرم، عیار و اجرت ساخت.';
+    }
+    if (/Receive early access to rare Gesha/i.test(out)) {
+      return 'دسترسی زودهنگام به میکرولات‌های کمیاب گیشا، دعوت‌نامه تست تخصصی قهوه و اخبار شعبه‌های جدید.';
+    }
+    if (/Book a seat at our Copper Tasting Bar/i.test(out)) {
+      return 'میز خود را در بار مسی تست قهوه برای تجربه دم‌آوری تخصصی یا در سالن آرام کافه رزرو کنید.';
+    }
+    if (/The Basque cheesecake and Tiramisu/i.test(out)) {
+      return '«چیزکیک باسک و تیرامیسو همراه با کلد برو فوق‌العاده هستند. حتماً رزرو میز در سالن کافه را پیشنهاد می‌کنم.»';
+    }
+    if (/Genuine ceremonial Uji matcha/i.test(out)) {
+      return '«ماچای تشریفاتی اصیل اوجی بدون کوچک‌ترین تلخی، با رنگ زنده و بافت عالی شیر جو دوسر.»';
+    }
+    if (/Silky microfoam on the Flat White/i.test(out)) {
+      return '«فوم مخملی فلت وایت و کروسان کره‌ای نرماندی با بهترین کافه‌های پاریس رقابت می‌کند.»';
+    }
+    if (/The cleanest double ristretto/i.test(out)) {
+      return '«شفاف‌ترین دبل ریسترتو با فضای آرام تراورتن و نورپردازی گرم مسی که هر صبح را دلپذیر می‌کند.»';
+    }
+    if (/^Roast\s+/i.test(out)) {
+      return out.replace(/^Roast\s+/i, 'درجه رُست ');
+    }
+    if (/^(GIA|LBMA|ASSAY|IGI|AG-DEMO)-/i.test(out)) {
+      out = out
+        .replace(/GIA-/gi, 'گواهی اصالت ')
+        .replace(/LBMA-/gi, 'گواهی شمش ')
+        .replace(/ASSAY-/gi, 'گواهی عیار ')
+        .replace(/IGI-/gi, 'گواهی سنگ ')
+        .replace(/AG-DEMO-/gi, 'کد نمونه ');
+      return toFaDigits(out);
+    }
+    if (/Demo Admin:|Admin Console:|Admin:|Pass:/i.test(out)) {
+      return 'پنل مدیریت فروشگاه (نسخه آزمایشی)';
+    }
+    // Gemstones & remaining mixed tokens
+    out = out
+      .replace(/Black\s+اونیکس/gi, 'اونیکس سیاه')
+      .replace(/Morganite Blush/gi, 'مورگانیت صورتی')
+      .replace(/Hammered Gold/gi, 'طلای چکش‌کاری‌شده')
+      .replace(/گالری عکاسی اختصاصی WebP/gi, 'گالری عکاسی اختصاصی')
+      .replace(/الماس VVS1/gi, 'الماس پاک‌تراش درجه یک').replace(/\bVVS1\b/gi, 'پاک‌تراش درجه یک')
+      .replace(/\(AG-CERT\)/gi, '(گواهی اصالت)')
+      .replace(/\(مانند AG-CERT-00013\)/gi, '(با شماره ثبت اختصاصی)')
+      .replace(/\(Bespoke\)/gi, '(سفارش اختصاصی)');
     return out;
   }
 
@@ -357,15 +635,20 @@
   };
 
   async function loadLocaleAndRates() {
+    const isStatic = location.hostname.endsWith('github.io') || location.protocol === 'file:' || window.__FORCE_STATIC_MODE__;
     try {
-      const r = await origFetch(`/api/locales/${state.lang}`)
-        .then((res) => (res.ok ? res : origFetch(`./locales/${state.lang}.json`)))
-        .catch(() => origFetch(`./locales/${state.lang}.json`));
+      const r = isStatic
+        ? await origFetch(`./locales/${state.lang}.json`)
+        : await origFetch(`/api/locales/${state.lang}`)
+            .then((res) => (res.ok ? res : origFetch(`./locales/${state.lang}.json`)))
+            .catch(() => origFetch(`./locales/${state.lang}.json`));
       if (r && r.ok) state.dict = await r.json();
     } catch (_) {}
 
     try {
-      const r = await origFetch('/api/currency/rates');
+      const r = isStatic
+        ? await origFetch('https://open.er-api.com/v6/latest/USD')
+        : await origFetch('/api/currency/rates');
       if (r && r.ok) {
         const d = await r.json();
         if (d && d.current && d.current.rates) {
@@ -373,9 +656,17 @@
           state.rateSource = d.current.source || 'open.er-api.com';
           state.rateTimestamp = d.current.fetched_at || '';
           state.isFallback = Boolean(d.current.is_fallback);
+        } else if (d && d.rates && d.rates.IRR) {
+          state.rates = d.rates;
+          state.rateSource = 'open.er-api.com';
+          state.rateTimestamp = d.time_last_update_utc || '';
+          state.isFallback = false;
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      // Verified fallback FX snapshot
+      state.rates = { USD: 1, EUR: 0.9365, GBP: 0.7842, TRY: 35.2, SAR: 3.75, AED: 3.6725, IRR: 1987441.38 };
+    }
   }
 
   // ==========================================================================
@@ -491,7 +782,7 @@
 
   function localizeCategoriesAndFilters() {
     // Translate category buttons/pills using DB name_fa
-    document.querySelectorAll('.cat-btn, .category-pill, .filter-pill, [data-category], [data-collection]').forEach((el) => {
+    document.querySelectorAll('.cat-btn, .cat-tab, .a9-cat-pill, .ag-col-tab, .category-pill, .filter-pill, [data-category], [data-collection]').forEach((el) => {
       const slug = el.dataset.category || el.dataset.collection || el.dataset.slug || '';
       const raw = (el.dataset.s8En || el.textContent || '').trim();
       if (!el.dataset.s8En) el.dataset.s8En = raw;
@@ -597,14 +888,12 @@
     });
 
     // Translate ALL leaf UI elements cleanly (preserving original English in data-s8-en so switching back to en is lossless!)
-    const selectors = 'header a, header button, header span, nav a, nav button, section p, section span, section a, section button, section div, .hero h1, .hero p, .hero a, .hero button, .hero-eyebrow, .eyebrow, .announcement-bar, .filter-bar label, .filters label, .sticky-cart-bar button, .sticky-cart-bar span, .sticky-cart-bar div, .mobile-bottom-bar span, .badge, .pill, footer p, footer a, footer h3, footer h4, footer span, h2, h3, h4, label, button';
+    const selectors = 'header a, header button, header span, nav a, nav button, section p, section span, section a, section button, section div, section strong, .hero h1, .hero p, .hero a, .hero button, .hero-eyebrow, .eyebrow, .announcement-bar, .a9-announce, .a9-announce strong, .filter-bar label, .filters label, .sticky-cart-bar button, .sticky-cart-bar span, .sticky-cart-bar div, .mobile-bottom-bar span, .badge, .pill, footer p, footer a, footer h3, footer h4, footer span, footer div, h2, h3, h4, label, button, strong, figcaption';
     document.querySelectorAll(selectors).forEach((el) => {
       if (el.closest('#s8CategoryBanner') || el.closest('#s7MarketModal') || el.closest('#uwpLangModal') || el.closest('#s8MarketModal')) return;
       if (el.children.length > 0) return;
       const cur = (el.textContent || '').trim();
       if (!cur) return;
-      // Preserve brand marks verbatim
-      if (/^(NOIRÉ|COFFEE|NOIRÉ COFFEE|ATELIER 09|AURELIA|GOLD|AURELIA GOLD)$/i.test(cur)) return;
       if (!el.dataset.s8En && /[A-Za-z]/.test(cur)) el.dataset.s8En = cur;
       if (isFa) {
         const src = el.dataset.s8En || cur;
@@ -640,7 +929,10 @@
       const trimmed = raw.trim();
       if (!trimmed) continue;
       let next = raw;
-      if (/^Bag$/i.test(trimmed)) next = raw.replace(/Bag/i, 'سبد خرید');
+            if (/^Bag\s*\(?$/i.test(trimmed)) next = raw.replace(/Bag/i, 'سبد خرید');
+      else if (/^Compare\s*\(?$/i.test(trimmed)) next = raw.replace(/Compare/i, 'مقایسه');
+      else if (/^Wishlist\s*\(?$/i.test(trimmed)) next = raw.replace(/Wishlist/i, 'علاقه‌مندی‌ها');
+      else if (/^Saved\s*\(?$/i.test(trimmed)) next = raw.replace(/Saved/i, 'ذخیره‌شده');
       else if (/^items?$/i.test(trimmed)) next = raw.replace(/items?/i, 'کالا');
       else if (/^VAULT\s*\($/i.test(trimmed)) next = raw.replace(/VAULT/i, 'سبد خزانه');
       else if (/^Vault\s*\($/i.test(trimmed)) next = raw.replace(/Vault/i, 'سبد خزانه');
@@ -651,15 +943,90 @@
       else if (/^Demo Pick$/i.test(trimmed)) next = 'نمونه ویژه';
       else if (/^Roast$/i.test(trimmed)) next = 'درجه رُست';
       else if (/Cocoa, bergamot, caramel finish/i.test(trimmed)) next = 'کاکائو، برگاموت و کارامل ملایم';
-      else if (/(BURMESE|COLOMBIAN|CEYLON|SOUTH SEA|NISHAPUR)/i.test(trimmed)) {
-        next = translateInlineTextFa(trimmed);
+      else if (/[A-Za-z]{2,}/.test(trimmed)) {
+        const candidate = translateInlineTextFa(trimmed);
+        if (candidate !== trimmed) next = candidate;
       }
       if (next !== raw) n.nodeValue = next;
     }
   }
 
+
+  function repairImagesAndMeta() {
+    const isFa = state.lang === 'fa';
+    const isStatic = location.hostname.endsWith('github.io') || location.protocol === 'file:' || window.__FORCE_STATIC_MODE__;
+    const imgPrefix = isStatic ? './images/' : '/images/';
+    const fallbackImg = `${imgPrefix}${SITE_TYPE}_01.webp`;
+
+    // Translate page <title>
+    if (!document.documentElement.dataset.s8EnTitle) {
+      document.documentElement.dataset.s8EnTitle = document.title;
+    }
+    if (isFa) {
+      document.title = SITE_TYPE === 'coffee'
+        ? 'قهوه نوآر — فروشگاه تخصصی قهوه و اسپرسو'
+        : SITE_TYPE === 'fashion'
+        ? 'آتلیه ۰۹ — خانه مد و پوشاک مینیمال'
+        : 'طلای اورلیا — گالری جواهرات و طلای اصیل';
+    } else if (document.documentElement.dataset.s8EnTitle) {
+      document.title = document.documentElement.dataset.s8EnTitle;
+    }
+
+    // Translate input/textarea placeholders
+    const PH_FA = {
+      'Dietary notes, occasion...': 'توضیحات رژیمی یا مناسبت...',
+      'your@email.com': 'ایمیل خود را وارد کنید',
+      'Describe silhouette, gemstone, engraving, or weight preference...': 'طرح، سنگ قیمتی، حکاکی یا وزن دلخواه را بنویسید...',
+      'Pieces of interest or sizing needs': 'جواهرات مورد نظر یا سایز دلخواه خود را بنویسید',
+      'Search...': 'جست‌وجو در محصولات...',
+    };
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((inp) => {
+      if (!inp.dataset.s8EnPh && inp.placeholder) inp.dataset.s8EnPh = inp.placeholder;
+      if (isFa) {
+        const orig = inp.dataset.s8EnPh || inp.placeholder;
+        if (PH_FA[orig]) inp.placeholder = PH_FA[orig];
+        else if (/[A-Za-z]{2,}/.test(orig)) inp.placeholder = 'متن خود را وارد کنید...';
+      } else if (inp.dataset.s8EnPh) {
+        inp.placeholder = inp.dataset.s8EnPh;
+      }
+    });
+
+    // Guarantee EVERY <img> has a valid, eager-loaded, non-_desktop.webp path + fallback
+    document.querySelectorAll('img').forEach((img, idx) => {
+      let src = img.getAttribute('src') || '';
+      let changed = false;
+      if (src.includes('_desktop.webp')) {
+        src = src.replace('_desktop.webp', '.webp');
+        changed = true;
+      }
+      if (isStatic && src.startsWith('/images/')) {
+        src = '.' + src;
+        changed = true;
+      }
+      if (!src) {
+        const num = String((idx % 54) + 1).padStart(2, '0');
+        src = `${imgPrefix}${SITE_TYPE}_${num}.webp`;
+        changed = true;
+      }
+      if (img.getAttribute('loading') === 'lazy') {
+        img.setAttribute('loading', 'eager');
+      }
+      if (changed) img.setAttribute('src', src);
+      if (!img.dataset.s8ErrBound) {
+        img.dataset.s8ErrBound = '1';
+        img.addEventListener('error', () => {
+          if (!img.dataset.s8FallbackApplied) {
+            img.dataset.s8FallbackApplied = '1';
+            img.src = fallbackImg;
+          }
+        });
+      }
+    });
+  }
+
   function applyFullLocalization() {
     persistState();
+    repairImagesAndMeta();
     localizeStaticDOM();
     localizeCategoriesAndFilters();
     localizeProductCards();
@@ -771,6 +1138,7 @@
     rafPending = true;
     requestAnimationFrame(() => {
       rafPending = false;
+      repairImagesAndMeta();
       localizeProductCards();
       localizeCategoriesAndFilters();
       localizeOpenProductModal();
@@ -795,6 +1163,20 @@
     await loadLocaleAndRates();
     applyFullLocalization();
     observer.observe(document.body, { childList: true, subtree: true });
+    
+    // Sync with floating language modal (#uwpLangModal / [data-lang]) immediately
+    document.addEventListener('click', (ev) => {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('[data-lang]') : null;
+      if (btn && btn.dataset.lang) {
+        state.lang = btn.dataset.lang;
+        if (state.lang === 'fa' && !localStorage.getItem('s8_country_locked')) {
+          state.country = 'IR';
+          state.currency = 'IRR';
+        }
+        loadLocaleAndRates().then(() => applyFullLocalization());
+      }
+    });
+
     // Sync with Session 7 market modal if clicked
     document.addEventListener('s7:state-changed', (ev) => {
       if (ev.detail) {
