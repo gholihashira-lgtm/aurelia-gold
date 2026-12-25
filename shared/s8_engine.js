@@ -5,6 +5,13 @@
 (function () {
   if (window.__S8_ENGINE_LOADED__) return;
   window.__S8_ENGINE_LOADED__ = true;
+  // Prevent opening scrolled to the middle of the page
+  if (!location.hash) {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (_) {}
+    window.scrollTo(0, 0);
+    window.addEventListener('load', () => { if (!location.hash) window.scrollTo(0, 0); }, { once: true });
+  }
+
 
   const SITE_TYPE = document.getElementById('productGrid')
     ? 'coffee'
@@ -1163,16 +1170,12 @@
     await loadLocaleAndRates();
     applyFullLocalization();
     observer.observe(document.body, { childList: true, subtree: true });
-    
-    // Sync with floating language modal (#uwpLangModal / [data-lang]) immediately
+        // Sync with floating language modal (#uwpLangModal / [data-lang]) immediately
     document.addEventListener('click', (ev) => {
       const btn = ev.target && ev.target.closest ? ev.target.closest('[data-lang]') : null;
       if (btn && btn.dataset.lang) {
         state.lang = btn.dataset.lang;
-        if (state.lang === 'fa' && !localStorage.getItem('s8_country_locked')) {
-          state.country = 'IR';
-          state.currency = 'IRR';
-        }
+        if (state.lang === 'fa') { state.country = 'IR'; state.currency = 'IRR'; }
         loadLocaleAndRates().then(() => applyFullLocalization());
       }
     });

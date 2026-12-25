@@ -349,7 +349,7 @@
       sortEl.dispatchEvent(new Event('change', { bubbles: true }));
     }
     const grid = document.getElementById(GRID_ID);
-    if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    /* disabled auto-scroll on load */
   }
 
   // Reset to page 1 when user types in search or changes filters

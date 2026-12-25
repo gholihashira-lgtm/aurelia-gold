@@ -27,6 +27,39 @@
     return Object.assign({}, p, { final_price: finalPrice, price_breakdown: { gold_value: Number(goldVal.toFixed(2)), making_charge: Number(making.toFixed(2)), stone_cost: Number(stone.toFixed(2)), discount: Number(disc.toFixed(2)), final_price: finalPrice, rate_24k_per_gram: rate24 } });
   }
 
+
+  function pickSemanticImg(site, text) {
+    const s = String(text || '').toLowerCase();
+    if (site === 'coffee') {
+      if (/croissant|کروسان|bakery|نان|sandwich|ساندویچ|breakfast|صبحانه|brioche|pain/.test(s)) return './images/cat_croissant.webp';
+      if (/cheesecake|چیزکیک|tiramisu|تیرامیسو|cake|کیک|cookie|کوکی|dessert|دسر|pastry|شیرینی/.test(s)) return './images/cat_dessert.webp';
+      if (/matcha|ماچا|tea|چای|herbal|دمنوش/.test(s)) return './images/cat_matcha.webp';
+      if (/cold|کلد|tonic|تونیک|iced|سرد|smoothie|اسموتی|آیس/.test(s)) return './images/cat_cold.webp';
+      if (/v60|وی‌سیکستی|pour|دمی|chemex|brewed|فیلتر/.test(s)) return './images/cat_pourover.webp';
+      if (/bean|دانه|equip|تجهیز|grinder|accessory|اکسسوری|gift|هدیه/.test(s)) return './images/cat_beans.webp';
+      if (/latte|لاته|cappuccino|کاپوچینو|flat white|فلت وایت|mocha|موکا|milkshake|chocolate|cortado/.test(s)) return './images/cat_latte.webp';
+      return './images/cat_espresso.webp';
+    }
+    if (site === 'fashion') {
+      if (/bag|tote|کیف|clutch|handbag/.test(s)) return './images/cat_bag.webp';
+      if (/boot|shoe|sneaker|loafer|بوت|کفش|کتانی/.test(s)) return './images/cat_shoes.webp';
+      if (/dress|پیراهن مجلسی|skirt|دامن|gown/.test(s)) return './images/cat_dress.webp';
+      if (/coat|پالتو|بارانی|trench|overcoat|کاپشن/.test(s)) return './images/cat_coat.webp';
+      if (/suit|کت‌وشلوار|blazer|بلیزر|jacket|کت /.test(s)) return './images/cat_suit.webp';
+      if (/trouser|pant|شلوار|jean|جین|denim/.test(s)) return './images/cat_trousers.webp';
+      if (/watch|ساعت|belt|کمربند|hat|کلاه|scarf|شال|accessor|اکسسوری/.test(s)) return './images/cat_acc.webp';
+      return './images/cat_knit.webp';
+    }
+    if (/men|مردانه|curb/.test(s)) return './images/cat_men.webp';
+    if (/set|سرویس|نیم‌ست|bridal|عروس/.test(s)) return './images/cat_set.webp';
+    if (/earring|گوشواره|stud|hoop/.test(s)) return './images/cat_earrings.webp';
+    if (/bracelet|دستبند|bangle|النگو|cuff|تنیس/.test(s)) return './images/cat_bracelet.webp';
+    if (/necklace|گردنبند|chain|زنجیر|pendant|آویز|پلاک|collar/.test(s)) return './images/cat_necklace.webp';
+    if (/emerald|زمرد|ruby|یاقوت|sapphire|turquoise|فیروزه|onyx|اونیکس/.test(s)) return './images/cat_gem.webp';
+    if (/signet|سیگنت|band|حلقه ازدواج|24k|۲۴ عیار/.test(s)) return './images/cat_ring_signet.webp';
+    return './images/cat_ring_diamond.webp';
+  }
+
   function fixImg(u, fallback) {
     if (!u) return fallback;
     let s = String(u).replace('_desktop.webp', '.webp');
@@ -69,7 +102,7 @@
               tasting_notes_fa: 'کاکائوی تلخ · برگاموت · فندق برشته',
               origin: oEn, roast_level: ((oi + ei) % 5) + 1,
               base_price: Number((baseP + ((oi * 7 + ei * 3) % 19) * 0.45).toFixed(2)),
-              image_url: `./images/coffee_${imgNum}.webp`,
+              image_url: pickSemanticImg('coffee', `${sEn} ${sFa} ${cat.slug}`),
               mobile_image_url: `./images/coffee_${imgNum}_mobile.webp`,
               badge: pid % 3 === 0 ? tbl.badges[pid % tbl.badges.length] : null,
               is_beverage: isBev ? 1 : 0, stock: 15 + ((pid * 13) % 180), is_active: 1
@@ -101,7 +134,7 @@
               description: `Architectural ${sEn} in ${mEn} (${cEn}).`,
               description_fa: `${sFa} با برش معماری از جنس ${mFa}، کالکشن ${cFa} آتلیه ۰۹.`,
               price, sale_price: sale,
-              image_url: `./images/fashion_${imgNum}.webp`,
+              image_url: pickSemanticImg('fashion', `${sEn} ${sFa} ${cat.slug}`),
               mobile_image_url: `./images/fashion_${imgNum}_mobile.webp`,
               gallery: [`./images/fashion_${imgNum}.webp`, `./images/fashion_${img2}.webp`],
               delivery_eta: '2-4 Business Days', is_bestseller: pid % 7 === 0 ? 1 : 0, is_active: 1, total_stock: stk * 3,
@@ -143,7 +176,7 @@
               making_charge_value: makingPct, discount_percent: pid % 6 === 0 ? 5.0 : 0.0, manual_price_override: null,
               certificate_code: `AG-DEMO-${pad}`, warranty_info: 'Lifetime Hallmark Warranty',
               return_policy: '30-Day Insured Return', shipping_eta: '2-3 Days Insured Courier',
-              image_url: `./images/jewelry_${imgNum}.webp`,
+              image_url: pickSemanticImg('jewelry', `${dEn} ${dFa} ${col.slug} ${gEn}`),
               mobile_image_url: `./images/jewelry_${imgNum}_mobile.webp`,
               stock: 3 + ((pid * 5) % 24), is_featured: pid % 8 === 0 ? 1 : 0,
               is_gift: colId === 9 || pid % 4 === 0 ? 1 : 0, is_active: 1
