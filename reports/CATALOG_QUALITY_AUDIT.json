@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-25T00:14:01.566636+00:00",
+  "sites": [
+    {
+      "site": "coffee-shop",
+      "total_products": 10000,
+      "with_name_fa": 10000,
+      "with_desc_fa": 10000,
+      "total_categories": 29,
+      "categories_with_name_fa": 29,
+      "missing_fa_categories": 0
+    },
+    {
+      "site": "fashion-store",
+      "total_products": 10000,
+      "with_name_fa": 10000,
+      "with_desc_fa": 10000,
+      "total_categories": 24,
+      "categories_with_name_fa": 24,
+      "missing_fa_categories": 0
+    },
+    {
+      "site": "jewelry-store",
+      "total_products": 10000,
+      "with_name_fa": 10000,
+      "with_desc_fa": 10000,
+      "total_categories": 18,
+      "categories_with_name_fa": 18,
+      "missing_fa_categories": 0
+    }
+  ]
+}

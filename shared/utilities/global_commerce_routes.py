@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from utilities.currency_engine import (
+    irr_to_toman,
     CURRENCIES,
     MARKETS,
     SUPPORTED_LANGUAGES,
@@ -146,6 +147,8 @@ def create_global_commerce_router(
                 "to_currency": to_currency.upper(),
                 "exchange_rate": rate,
                 "converted_amount": converted,
+                "display_amount": irr_to_toman(converted) if to_currency.upper() == "IRR" else converted,
+                "display_unit": "TOMAN" if to_currency.upper() == "IRR" else to_currency.upper(),
                 "formatted": format_price(converted, to_currency.upper(), lang),
                 "rate_source": fx["source"],
                 "rate_timestamp": fx["fetched_at"],
@@ -348,5 +351,13 @@ def create_global_commerce_router(
             return {"status": "saved", "product_id": payload.product_id, "country_code": cc, "currency_code": cur, "override_price": payload.override_price}
         finally:
             conn.close()
+
+
+    @router.get("/s8_engine.js")
+    def serve_s8_engine_js():
+        p = SHARED_DIR / "s8_engine.js"
+        if not p.exists():
+            raise HTTPException(status_code=404, detail="s8_engine.js not found")
+        return FileResponse(str(p), media_type="application/javascript")
 
     return router

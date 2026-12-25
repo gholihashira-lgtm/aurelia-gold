@@ -1,56 +1,149 @@
 """
-Central Multi-Currency, Market & Regional Pricing Engine (Session 7).
-Strictly decouples Language, Country/Market, and Currency.
-Fetches live rates from open.er-api.com with SQLite history & graceful offline fallback.
+Centralized Multi-Country & Multi-Currency Pricing Engine (Session 7 + Session 8 Toman Fix).
+- Completely decouples Language (fa/en/de/fr/ar/tr) from Country/Market and Currency.
+- Supports 8 markets (DE, US, GB, FR, TR, SA, AE, IR) and 7 currencies (USD, EUR, GBP, TRY, SAR, AED, IRR).
+- CRITICAL IRAN / TOMAN RULE:
+  * Storage currency in DB & FX feed is IRR (Iranian Rial).
+  * 1 Toman = 10 IRR (Rials).
+  * Display for Iran/IRR is ALWAYS in Toman (e.g., '۱٬۲۵۰٬۰۰۰ تومان' in Persian, '1,250,000 Toman' in English)
+    computed as round(irr_amount / 10) — zero 10x error.
+- Fetches live exchange rates from open.er-api.com with SQLite persistence & honest fallback disclosure.
 """
 from __future__ import annotations
 
 import json
 import sqlite3
-import time
 import urllib.request
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional, Tuple
 
-FX_API_URL = "https://open.er-api.com/v6/latest/USD"
+LIVE_FX_URL = "https://open.er-api.com/v6/latest/USD"
 USER_AGENT = "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 
+
 SUPPORTED_LANGUAGES = [
-    {"code": "fa", "native": "فارسی", "name": "Persian", "dir": "rtl"},
-    {"code": "en", "native": "English", "name": "English", "dir": "ltr"},
-    {"code": "de", "native": "Deutsch", "name": "German", "dir": "ltr"},
-    {"code": "fr", "native": "Français", "name": "French", "dir": "ltr"},
-    {"code": "ar", "native": "العربية", "name": "Arabic", "dir": "rtl"},
-    {"code": "tr", "native": "Türkçe", "name": "Turkish", "dir": "ltr"},
+    {"code": "fa", "name": "Persian", "native_name": "فارسی", "dir": "rtl"},
+    {"code": "en", "name": "English", "native_name": "English", "dir": "ltr"},
+    {"code": "de", "name": "German", "native_name": "Deutsch", "dir": "ltr"},
+    {"code": "fr", "name": "French", "native_name": "Français", "dir": "ltr"},
+    {"code": "ar", "name": "Arabic", "native_name": "العربية", "dir": "rtl"},
+    {"code": "tr", "name": "Turkish", "native_name": "Türkçe", "dir": "ltr"},
 ]
 
 MARKETS: Dict[str, Dict[str, Any]] = {
-    "DE": {"code": "DE", "name": "Germany", "name_fa": "آلمان", "suggested_lang": "de", "default_currency": "EUR", "tax_rate": 0.19, "shipping_usd": 9.50, "free_shipping_usd": 180.0},
-    "US": {"code": "US", "name": "United States", "name_fa": "ایالات متحده", "suggested_lang": "en", "default_currency": "USD", "tax_rate": 0.08, "shipping_usd": 7.00, "free_shipping_usd": 150.0},
-    "GB": {"code": "GB", "name": "United Kingdom", "name_fa": "بریتانیا", "suggested_lang": "en", "default_currency": "GBP", "tax_rate": 0.20, "shipping_usd": 8.50, "free_shipping_usd": 160.0},
-    "FR": {"code": "FR", "name": "France", "name_fa": "فرانسه", "suggested_lang": "fr", "default_currency": "EUR", "tax_rate": 0.20, "shipping_usd": 9.50, "free_shipping_usd": 180.0},
-    "TR": {"code": "TR", "name": "Turkey", "name_fa": "ترکیه", "suggested_lang": "tr", "default_currency": "TRY", "tax_rate": 0.20, "shipping_usd": 6.00, "free_shipping_usd": 120.0},
-    "SA": {"code": "SA", "name": "Saudi Arabia", "name_fa": "عربستان سعودی", "suggested_lang": "ar", "default_currency": "SAR", "tax_rate": 0.15, "shipping_usd": 8.00, "free_shipping_usd": 150.0},
-    "AE": {"code": "AE", "name": "United Arab Emirates", "name_fa": "امارات متحده عربی", "suggested_lang": "ar", "default_currency": "AED", "tax_rate": 0.05, "shipping_usd": 7.50, "free_shipping_usd": 150.0},
-    "IR": {"code": "IR", "name": "Iran", "name_fa": "ایران", "suggested_lang": "fa", "default_currency": "IRR", "tax_rate": 0.09, "shipping_usd": 4.00, "free_shipping_usd": 80.0},
+    "IR": {
+        "country_code": "IR",
+        "name": "Iran",
+        "name_fa": "ایران",
+        "default_currency": "IRR",
+        "display_unit": "TOMAN",
+        "tax_rate": 0.09,
+        "shipping_usd": 6.0,
+        "free_shipping_usd": 80.0,
+    },
+    "DE": {
+        "country_code": "DE",
+        "name": "Germany",
+        "name_fa": "آلمان",
+        "default_currency": "EUR",
+        "display_unit": "EUR",
+        "tax_rate": 0.19,
+        "shipping_usd": 12.0,
+        "free_shipping_usd": 150.0,
+    },
+    "US": {
+        "country_code": "US",
+        "name": "United States",
+        "name_fa": "ایالات متحده",
+        "default_currency": "USD",
+        "display_unit": "USD",
+        "tax_rate": 0.08,
+        "shipping_usd": 9.0,
+        "free_shipping_usd": 120.0,
+    },
+    "GB": {
+        "country_code": "GB",
+        "name": "United Kingdom",
+        "name_fa": "بریتانیا",
+        "default_currency": "GBP",
+        "display_unit": "GBP",
+        "tax_rate": 0.20,
+        "shipping_usd": 12.0,
+        "free_shipping_usd": 150.0,
+    },
+    "FR": {
+        "country_code": "FR",
+        "name": "France",
+        "name_fa": "فرانسه",
+        "default_currency": "EUR",
+        "display_unit": "EUR",
+        "tax_rate": 0.20,
+        "shipping_usd": 12.0,
+        "free_shipping_usd": 150.0,
+    },
+    "TR": {
+        "country_code": "TR",
+        "name": "Turkey",
+        "name_fa": "ترکیه",
+        "default_currency": "TRY",
+        "display_unit": "TRY",
+        "tax_rate": 0.20,
+        "shipping_usd": 10.0,
+        "free_shipping_usd": 130.0,
+    },
+    "SA": {
+        "country_code": "SA",
+        "name": "Saudi Arabia",
+        "name_fa": "عربستان سعودی",
+        "default_currency": "SAR",
+        "display_unit": "SAR",
+        "tax_rate": 0.15,
+        "shipping_usd": 14.0,
+        "free_shipping_usd": 160.0,
+    },
+    "AE": {
+        "country_code": "AE",
+        "name": "United Arab Emirates",
+        "name_fa": "امارات متحده عربی",
+        "default_currency": "AED",
+        "display_unit": "AED",
+        "tax_rate": 0.05,
+        "shipping_usd": 12.0,
+        "free_shipping_usd": 150.0,
+    },
 }
 
 CURRENCIES: Dict[str, Dict[str, Any]] = {
-    "USD": {"code": "USD", "symbol": "$", "decimals": 2, "name": "US Dollar", "name_fa": "دلار آمریکا"},
-    "EUR": {"code": "EUR", "symbol": "€", "decimals": 2, "name": "Euro", "name_fa": "یورو"},
-    "GBP": {"code": "GBP", "symbol": "£", "decimals": 2, "name": "British Pound", "name_fa": "پوند بریتانیا"},
-    "TRY": {"code": "TRY", "symbol": "₺", "decimals": 2, "name": "Turkish Lira", "name_fa": "لیر ترکیه"},
-    "SAR": {"code": "SAR", "symbol": "﷼", "decimals": 2, "name": "Saudi Riyal", "name_fa": "ریال عربستان"},
-    "AED": {"code": "AED", "symbol": "د.إ", "decimals": 2, "name": "UAE Dirham", "name_fa": "درهم امارات"},
-    "IRR": {"code": "IRR", "symbol": "ریال", "decimals": 0, "name": "Iranian Rial", "name_fa": "ریال ایران"},
+    "USD": {"code": "USD", "symbol": "$", "name": "US Dollar", "name_fa": "دلار آمریکا", "decimals": 2, "display_divisor": 1},
+    "EUR": {"code": "EUR", "symbol": "€", "name": "Euro", "name_fa": "یورو", "decimals": 2, "display_divisor": 1},
+    "GBP": {"code": "GBP", "symbol": "£", "name": "British Pound", "name_fa": "پوند بریتانیا", "decimals": 2, "display_divisor": 1},
+    "TRY": {"code": "TRY", "symbol": "₺", "name": "Turkish Lira", "name_fa": "لیر ترکیه", "decimals": 2, "display_divisor": 1},
+    "SAR": {"code": "SAR", "symbol": "﷼", "name": "Saudi Riyal", "name_fa": "ریال عربستان", "decimals": 2, "display_divisor": 1},
+    "AED": {"code": "AED", "symbol": "د.إ", "name": "UAE Dirham", "name_fa": "درهم امارات", "decimals": 2, "display_divisor": 1},
+    "IRR": {"code": "IRR", "symbol": "تومان", "name": "Iranian Toman (1 Toman = 10 IRR)", "name_fa": "تومان", "decimals": 0, "display_divisor": 10},
 }
 
-_MEMORY_CACHE: Dict[str, Any] = {"fetched_mono": 0.0, "snapshot": None}
-_CACHE_TTL_SEC = 900.0
+# Offline emergency fallback snapshot (only used when live FX API & SQLite cache are both unavailable;
+# explicitly flagged with is_fallback=True so the UI never pretends it is live).
+FALLBACK_RATES_USD: Dict[str, float] = {
+    "USD": 1.0,
+    "EUR": 0.9365,
+    "GBP": 0.7842,
+    "TRY": 35.20,
+    "SAR": 3.75,
+    "AED": 3.6725,
+    "IRR": 700000.0,  # 70,000 Toman per USD conservative cached reference if offline
+}
+
+FA_DIGITS = str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬")
+
+
+def to_persian_digits(text: str) -> str:
+    return text.translate(FA_DIGITS)
 
 
 def ensure_commerce_tables(conn: sqlite3.Connection) -> None:
-    conn.executescript(
+    conn.execute(
         """
         CREATE TABLE IF NOT EXISTS exchange_rate_history (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,7 +152,11 @@ def ensure_commerce_tables(conn: sqlite3.Connection) -> None:
             source TEXT NOT NULL,
             fetched_at TEXT NOT NULL,
             is_fallback INTEGER NOT NULL DEFAULT 0
-        );
+        )
+        """
+    )
+    conn.execute(
+        """
         CREATE TABLE IF NOT EXISTS regional_prices (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             product_id INTEGER NOT NULL,
@@ -70,8 +167,11 @@ def ensure_commerce_tables(conn: sqlite3.Connection) -> None:
             shipping_override REAL,
             updated_at TEXT NOT NULL DEFAULT (datetime('now')),
             UNIQUE(product_id, country_code, currency_code)
-        );
-        CREATE INDEX IF NOT EXISTS idx_reg_price_lookup ON regional_prices(product_id, country_code, currency_code);
+        )
+        """
+    )
+    conn.execute(
+        """
         CREATE TABLE IF NOT EXISTS import_reports (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             site_name TEXT NOT NULL,
@@ -81,12 +181,11 @@ def ensure_commerce_tables(conn: sqlite3.Connection) -> None:
             duplicate_skus_blocked INTEGER NOT NULL DEFAULT 0,
             validation_errors INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL DEFAULT (datetime('now'))
-        );
+        )
         """
     )
-    # Add Session 7 order metadata columns safely if missing
-    existing_cols = {r[1] for r in conn.execute("PRAGMA table_info(orders)").fetchall()}
-    order_additions = [
+    order_cols = {r[1] for r in conn.execute("PRAGMA table_info(orders)").fetchall()}
+    additions = [
         ("country_code", "TEXT DEFAULT 'US'"),
         ("language_code", "TEXT DEFAULT 'en'"),
         ("currency_code", "TEXT DEFAULT 'USD'"),
@@ -99,26 +198,25 @@ def ensure_commerce_tables(conn: sqlite3.Connection) -> None:
         ("discount_local", "REAL DEFAULT 0.0"),
         ("is_guest", "INTEGER DEFAULT 1"),
     ]
-    for col, col_def in order_additions:
-        if col not in existing_cols:
+    for col, col_def in additions:
+        if col not in order_cols:
             conn.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
     conn.commit()
 
 
-def fetch_live_rates_from_api(timeout: float = 6.0) -> Optional[Dict[str, Any]]:
+def fetch_live_rates_from_api(timeout: float = 5.0) -> Optional[Dict[str, Any]]:
     try:
-        req = urllib.request.Request(FX_API_URL, headers={"User-Agent": USER_AGENT})
+        req = urllib.request.Request(LIVE_FX_URL, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
-        if payload.get("result") != "success" or "rates" not in payload:
-            return None
-        raw = payload["rates"]
+        raw = payload.get("rates") or {}
         filtered = {code: float(raw[code]) for code in CURRENCIES if code in raw}
-        filtered["USD"] = 1.0
+        if "USD" not in filtered or len(filtered) < 5:
+            return None
         return {
             "base_currency": "USD",
             "rates": filtered,
-            "source": "open.er-api.com (Live ExchangeRate-API)",
+            "source": "open.er-api.com",
             "fetched_at": payload.get("time_last_update_utc") or datetime.now(timezone.utc).isoformat(),
             "is_fallback": False,
         }
@@ -126,117 +224,141 @@ def fetch_live_rates_from_api(timeout: float = 6.0) -> Optional[Dict[str, Any]]:
         return None
 
 
-def get_exchange_rates(conn: sqlite3.Connection, force_refresh: bool = False, simulate_offline: bool = False) -> Dict[str, Any]:
+def get_exchange_rates(
+    conn: sqlite3.Connection,
+    force_refresh: bool = False,
+    simulate_offline: bool = False,
+) -> Dict[str, Any]:
     ensure_commerce_tables(conn)
-    now_mono = time.monotonic()
-
-    if not force_refresh and not simulate_offline and _MEMORY_CACHE["snapshot"] and (now_mono - _MEMORY_CACHE["fetched_mono"]) < _CACHE_TTL_SEC:
-        return _MEMORY_CACHE["snapshot"]
-
-    live = None if simulate_offline else fetch_live_rates_from_api()
-    if live:
-        conn.execute(
-            "INSERT INTO exchange_rate_history (base_currency, rates_json, source, fetched_at, is_fallback) VALUES (?, ?, ?, ?, 0)",
-            (live["base_currency"], json.dumps(live["rates"]), live["source"], live["fetched_at"]),
-        )
-        conn.commit()
-        _MEMORY_CACHE["snapshot"] = live
-        _MEMORY_CACHE["fetched_mono"] = now_mono
-        return live
-
-    # Graceful fallback to latest verified DB rate snapshot (never random/fabricated!)
     row = conn.execute(
-        "SELECT base_currency, rates_json, source, fetched_at FROM exchange_rate_history ORDER BY id DESC LIMIT 1"
+        "SELECT base_currency, rates_json, source, fetched_at, is_fallback FROM exchange_rate_history ORDER BY id DESC LIMIT 1"
     ).fetchone()
-    if row:
-        snap = {
+
+    if not simulate_offline and (force_refresh or row is None):
+        live = fetch_live_rates_from_api()
+        if live:
+            conn.execute(
+                "INSERT INTO exchange_rate_history (base_currency, rates_json, source, fetched_at, is_fallback) VALUES (?, ?, ?, ?, 0)",
+                (live["base_currency"], json.dumps(live["rates"]), live["source"], live["fetched_at"]),
+            )
+            conn.commit()
+            return live
+
+    if row is not None:
+        return {
             "base_currency": row[0],
             "rates": json.loads(row[1]),
-            "source": f"{row[2]} (Cached Fallback)",
+            "source": f"{row[2]} (cached)" if simulate_offline else row[2],
             "fetched_at": row[3],
-            "is_fallback": True,
+            "is_fallback": bool(row[4]) or simulate_offline,
         }
-        return snap
 
-    raise RuntimeError("No live or cached exchange rates available in database.")
+    now_iso = datetime.now(timezone.utc).isoformat()
+    conn.execute(
+        "INSERT INTO exchange_rate_history (base_currency, rates_json, source, fetched_at, is_fallback) VALUES ('USD', ?, 'offline-fallback', ?, 1)",
+        (json.dumps(FALLBACK_RATES_USD), now_iso),
+    )
+    conn.commit()
+    return {
+        "base_currency": "USD",
+        "rates": dict(FALLBACK_RATES_USD),
+        "source": "offline-fallback",
+        "fetched_at": now_iso,
+        "is_fallback": True,
+    }
 
 
 def round_currency(amount: float, currency_code: str) -> float:
-    code = currency_code.upper()
-    if code == "IRR":
-        return float(round(amount / 1000.0) * 1000)
-    return round(float(amount), 2)
+    meta = CURRENCIES.get(currency_code, CURRENCIES["USD"])
+    if meta["decimals"] == 0:
+        return float(round(amount))
+    return round(float(amount), meta["decimals"])
 
 
-def convert_amount(amount: float, from_currency: str, to_currency: str, rates: Dict[str, float]) -> Tuple[float, float]:
-    """Converts amount from any supported currency to any other via USD base. Returns (converted, effective_rate)."""
+def irr_to_toman(amount_irr: float) -> int:
+    """Exact conversion: 1 Toman = 10 IRR (Rials). Zero 10x error."""
+    return int(round(float(amount_irr) / 10.0))
+
+
+def convert_amount(
+    amount: float,
+    from_currency: str,
+    to_currency: str,
+    rates: Dict[str, float],
+) -> Tuple[float, float]:
     fc = from_currency.upper()
     tc = to_currency.upper()
     if fc not in rates or tc not in rates:
-        raise ValueError(f"Unsupported currency pair: {fc} -> {tc}")
-    if fc == tc:
-        return round_currency(amount, tc), 1.0
+        raise ValueError(f"Unsupported currency conversion: {fc} -> {tc}")
     usd_val = float(amount) / float(rates[fc])
+    converted = usd_val * float(rates[tc])
     effective_rate = float(rates[tc]) / float(rates[fc])
-    converted = round_currency(usd_val * float(rates[tc]), tc)
-    return converted, round(effective_rate, 6)
+    return round_currency(converted, tc), round(effective_rate, 6)
 
 
-def get_regional_price_override(conn: sqlite3.Connection, product_id: int, country_code: str, currency_code: str) -> Optional[Dict[str, Any]]:
-    row = conn.execute(
-        "SELECT override_price, tax_rate_override, shipping_override FROM regional_prices WHERE product_id=? AND country_code=? AND currency_code=?",
-        (product_id, country_code.upper(), currency_code.upper()),
-    ).fetchone()
-    if not row:
-        return None
-    return {"override_price": float(row[0]), "tax_rate_override": row[1], "shipping_override": row[2]}
+def format_price(amount: float, currency_code: str, lang: str = "en") -> str:
+    """
+    Locale-aware formatting:
+    - For IRR (Iran): ALWAYS converts stored Rial (IRR) to Toman (1 Toman = 10 IRR)
+      and displays '۱٬۲۵۰٬۰۰۰ تومان' in Persian or '1,250,000 Toman' in English.
+    - For other currencies: displays localized symbol + ISO code (or Persian currency name in fa).
+    """
+    code = currency_code.upper()
+    meta = CURRENCIES.get(code, CURRENCIES["USD"])
+    if code == "IRR":
+        toman_val = irr_to_toman(amount)
+        num_str = f"{toman_val:,}"
+        if lang == "fa":
+            return f"{to_persian_digits(num_str)} تومان"
+        return f"{num_str} Toman"
+
+    if meta["decimals"] == 0:
+        num_str = f"{int(round(amount)):,}"
+    else:
+        num_str = f"{amount:,.{meta['decimals']}f}"
+
+    if lang == "fa":
+        fa_num = to_persian_digits(num_str)
+        return f"{fa_num} {meta['name_fa']} ({code})"
+    return f"{meta['symbol']}{num_str} {code}"
 
 
 def price_in_market(
     conn: sqlite3.Connection,
     product_id: int,
-    base_usd_price: float,
+    base_usd: float,
     country_code: str,
     currency_code: str,
     rates: Dict[str, float],
+    lang: str = "en",
 ) -> Dict[str, Any]:
-    cc = country_code.upper() if country_code and country_code.upper() in MARKETS else "US"
-    cur = currency_code.upper() if currency_code and currency_code.upper() in CURRENCIES else MARKETS[cc]["default_currency"]
-    override = get_regional_price_override(conn, product_id, cc, cur)
-    if override:
+    cc = country_code.upper()
+    cur = currency_code.upper()
+    ov = conn.execute(
+        "SELECT override_price, tax_rate_override, shipping_override FROM regional_prices WHERE product_id=? AND country_code=? AND currency_code=?",
+        (product_id, cc, cur),
+    ).fetchone()
+    if ov:
+        amt = round_currency(float(ov[0]), cur)
         return {
-            "amount": round_currency(override["override_price"], cur),
-            "currency": cur,
-            "country": cc,
+            "amount": amt,
+            "display_amount": irr_to_toman(amt) if cur == "IRR" else amt,
+            "display_unit": "TOMAN" if cur == "IRR" else cur,
+            "currency_code": cur,
+            "formatted": format_price(amt, cur, lang),
             "is_regional_override": True,
-            "exchange_rate": float(rates.get(cur, 1.0)),
+            "tax_rate_override": ov[1],
+            "shipping_override": ov[2],
         }
-    converted, rate = convert_amount(base_usd_price, "USD", cur, rates)
+    converted, rate = convert_amount(base_usd, "USD", cur, rates)
     return {
         "amount": converted,
-        "currency": cur,
-        "country": cc,
-        "is_regional_override": False,
+        "display_amount": irr_to_toman(converted) if cur == "IRR" else converted,
+        "display_unit": "TOMAN" if cur == "IRR" else cur,
+        "currency_code": cur,
         "exchange_rate": rate,
+        "formatted": format_price(converted, cur, lang),
+        "is_regional_override": False,
+        "tax_rate_override": None,
+        "shipping_override": None,
     }
-
-
-def format_price(amount: float, currency_code: str, lang_code: str = "en") -> str:
-    code = currency_code.upper()
-    meta = CURRENCIES.get(code, CURRENCIES["USD"])
-    sym = meta["symbol"]
-    dec = meta["decimals"]
-    if dec == 0:
-        num = f"{int(round(amount)):,}"
-    else:
-        num = f"{float(amount):,.2f}"
-    if lang_code == "de":
-        num = num.replace(",", "_").replace(".", ",").replace("_", ".")
-        return f"{num} {sym} {code}"
-    if lang_code == "fr":
-        num = num.replace(",", " ").replace(".", ",")
-        return f"{num} {sym} {code}"
-    if lang_code == "fa":
-        fa_num = num.translate(str.maketrans("0123456789,", "۰۱۲۳۴۵۶۷۸۹٬"))
-        return f"{fa_num} {sym} ({code})"
-    return f"{sym}{num} {code}"

@@ -423,3 +423,126 @@ html[dir="rtl"] .s7-arrow-flip {
 .modal, .modal-content, .drawer, [role="dialog"] {
   max-width: calc(100vw - 16px) !important;
 }
+
+/* === SESSION 8 POLISH: VAZIRMATN GLOBAL + CATEGORY BANNER + STORE IDENTITY === */
+html[lang="fa"], html[lang="fa"] body, html[lang="fa"] button, html[lang="fa"] input,
+html[lang="fa"] select, html[lang="fa"] textarea, html[lang="fa"] .modal, html[lang="fa"] [role="dialog"] {
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+.s8-cat-banner {
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-block: 14px 20px;
+  border: 1px solid rgba(197, 155, 95, 0.28);
+  background: linear-gradient(135deg, rgba(24, 20, 18, 0.92), rgba(44, 34, 26, 0.88));
+  color: #f7f3eb;
+}
+html[data-site="coffee"] .s8-cat-banner {
+  background: linear-gradient(135deg, #2b1e16, #4a3123);
+}
+html[data-site="fashion"] .s8-cat-banner {
+  background: linear-gradient(135deg, #161618, #2a2a2e);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html[data-site="jewelry"] .s8-cat-banner {
+  background: linear-gradient(135deg, #0d0d10, #231c11);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+.s8-cat-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.s8-cat-count-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(212, 175, 55, 0.2);
+  color: #f4d68c;
+}
+.s8-market-quick-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+.s8-cat-banner-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.s8-cat-banner-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.86;
+  line-height: 1.6;
+}
+
+/* Store-specific distinct product card proportions */
+html[data-site="coffee"] #productGrid img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; }
+html[data-site="fashion"] #catalogGrid img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+html[data-site="jewelry"] #jewelryGrid img { aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; }
+
+.hero-variant-bar, .hero-switcher, #heroVariantBar { display: none !important; }
+
+/* S8_MOBILE_CARD_FIX */
+@media (max-width: 767px) {
+  #productGrid .product-head, #productGrid .card-header, #productGrid .card-top,
+  #productGrid .p-header, #productGrid .menu-card-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+  #productGrid .price, #productGrid .p-price, #jewelryGrid .price, #catalogGrid .price {
+    font-size: 0.92rem !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #jewelryGrid .card-actions, #jewelryGrid .actions, #jewelryGrid .btn-row,
+  #productGrid .card-footer, #productGrid .card-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  #jewelryGrid button, #productGrid button {
+    font-size: 0.76rem !important;
+    padding: 7px 8px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+}
+
+/* S8_FINAL_MICRO_FIX */
+#accountBtn, #authBtn, .auth-btn, [data-open-auth], a[href="#account"] {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  #productGrid .card-body > div:first-child,
+  #productGrid .menu-card-body > div:first-child,
+  #productGrid .product-card-body > div:first-child,
+  #productGrid article > div > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+}

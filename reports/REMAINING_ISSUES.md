@@ -1,0 +1,5 @@
+# REMAINING_ISSUES.md — Honest Remaining Limitations
+
+1. **Secondary Static/Modal Copy in Legacy `index.html`:** While all primary storefronts (Hero, Nav, Category Banner, Filters, Sort, Product Cards, Prices, Bottom Cart Bar, and core Story/Craftsmanship/Care/Editorial sections) are localized into Persian, some secondary form placeholders, legacy gold-rate ticker metadata (`MANUAL_ADMIN`), and admin-only panels still contain technical English tokens (measured transparently by `S8.auditPersianDOM()`).
+2. **Static GitHub Pages (`docs/`) Live FX vs. FastAPI Mode:** On static GitHub Pages (`gholihashira-lgtm.github.io`), client-side `s8_engine.js` uses fallback FX rates when no backend `/api/currency/rates` server is present; running locally via `start_site.bat` connects to the live FastAPI + SQLite FX engine.
+3. **Demo Catalog & Media Pool:** All 30,000 products remain transparently tagged `is_demo = 1` and share 54 verified WebP images per site (162 files including `_mobile.webp` and `_thumb.webp`).
